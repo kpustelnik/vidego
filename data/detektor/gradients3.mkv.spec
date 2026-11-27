@@ -1,0 +1,1 @@
+synth_gradient:seed=4:speed=0.12|frames=25|size=352x288|fps=25

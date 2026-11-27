@@ -1,0 +1,1 @@
+life=s=352x288:r=25:seed=6:mold=25:ratio=0.5:life_color=#e0d0a0:death_color=#304050:mold_color=#a06040|frames=25|size=352x288|fps=25

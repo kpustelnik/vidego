@@ -1,0 +1,1 @@
+perlin=s={w}x{h}:r={fps}:octaves=6:persistence=0.6:xscale=0.6:yscale=0.6:tscale=0.4:random_mode=seed:random_seed=3|frames=50|size=352x288|fps=25

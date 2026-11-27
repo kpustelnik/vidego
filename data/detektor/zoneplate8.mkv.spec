@@ -1,0 +1,1 @@
+zoneplate=s=352x288:r=25:kx2=200:ky2=200:kt=10|frames=25|size=352x288|fps=25

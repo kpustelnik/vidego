@@ -1,0 +1,1 @@
+mandelbrot=s=352x288:r=25:start_x=-1.25066:start_y=0.02012:start_scale=0.05|frames=25|size=352x288|fps=25

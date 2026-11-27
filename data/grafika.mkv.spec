@@ -1,0 +1,1 @@
+testsrc2=s={w}x{h}:r={fps}|frames=50|size=352x288|fps=25

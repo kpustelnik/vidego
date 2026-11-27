@@ -1,0 +1,1 @@
+sierpinski=s=352x288:r=25:seed=4:type=triangle|frames=25|size=352x288|fps=25
