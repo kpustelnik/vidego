@@ -1,0 +1,24 @@
+krok,parametr,wartosc,psnr,ber,ssim,auc_bez_zmian,auc_crf23,blokowosc,wybrany
+2,delta,32,46.456,,,,,,0
+2,delta,48,43.18,,,,,,0
+2,delta,64,40.813,,,,,,0
+2,delta,96,37.281,,,,,,1
+2,delta,128,34.909,,,,,,0
+3,wspolczynnik,"(0, 0)",,0.03215,0.9566,,,,1
+3,wspolczynnik,"(0, 1)",,0.04416,0.93761,,,,0
+3,wspolczynnik,"(1, 1)",,0.05789,0.92752,,,,0
+3,wspolczynnik,"(2, 1)",,0.06749,0.92162,,,,0
+4,cecha_qim,ze znakiem,,,,1.0,0.9825,,1
+4,cecha_qim,bez znaku,,,,1.0,0.9389,,0
+4,cecha_pair,0.5,,,,0.9298,0.9293,,0
+4,cecha_pair,1.0,,,,0.9753,0.933,,0
+4,cecha_pair,1.5,,,,1.0,0.9325,,0
+4,cecha_pair,3.0,,,,1.0,0.9341,,1
+5,delta_widocznosc,32,,,,,,0.8337,0
+5,delta_widocznosc,40,,,,,,1.0146,0
+5,delta_widocznosc,48,,,,,,1.2898,0
+5,delta_widocznosc,56,,,,,,1.4921,0
+5,delta_widocznosc,64,,,,,,1.7629,1
+5,delta_widocznosc,80,,,,,,2.2424,0
+5,delta_widocznosc,96,,,,,,2.7607,0
+5,blokowosc_pary,30,,,,,,1.779,0

@@ -38,8 +38,8 @@ def ber(reference, recovered) -> float:
 def blockiness(y: np.ndarray) -> float:
     """Blokowość: o ile średni skok jasności na granicach bloków 8x8 jest większy niż wewnątrz bloków.
 
-    Liczona dla tablicy klatek (T, H, W) lub jednej klatki. Dla obrazu bez widocznych kafelków wynosi
-    ok. 0. Widoczna siatka bloków daje wartość dodatnią (w poziomach jasności 0-255).
+    Liczona dla tablicy klatek (T, H, W) lub jednej klatki. Dla obrazu bez widocznych kafelków wynosi ok. 0.
+    Widoczna siatka bloków daje wartość dodatnią (w poziomach jasności 0-255).
     Jako miarę widoczności osadzania podajemy przyrost: blockiness(stego) - blockiness(nośnik)."""
     y = np.asarray(y, dtype=np.float64)
     dh = np.abs(np.diff(y, axis=-1))

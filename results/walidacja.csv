@@ -1,0 +1,81 @@
+metoda,R,dane,kanal,ber,model,ber_raw
+QIM-DC,1,nagrania,h264_crf18,0.002577,,0.002577
+QIM-DC,1,nagrania,h264_crf23,0.037503,,0.037503
+QIM-DC,1,nagrania,h264_crf28,0.152102,,0.152102
+QIM-DC,1,nagrania,h264_crf33,0.327118,,0.327118
+QIM-DC,1,syntetyczne,h264_crf18,0.000271,,0.000271
+QIM-DC,1,syntetyczne,h264_crf23,0.011505,,0.011505
+QIM-DC,1,syntetyczne,h264_crf28,0.07488,,0.07488
+QIM-DC,1,syntetyczne,h264_crf33,0.233553,,0.233553
+QIM-DC,3,nagrania,h264_crf18,2.5e-05,2.8e-05,0.002577
+QIM-DC,3,nagrania,h264_crf23,0.00494,0.005022,0.037503
+QIM-DC,3,nagrania,h264_crf28,0.064656,0.064609,0.152102
+QIM-DC,3,nagrania,h264_crf33,0.25154,0.251745,0.327118
+QIM-DC,3,syntetyczne,h264_crf18,0.0,1e-06,0.000271
+QIM-DC,3,syntetyczne,h264_crf23,0.000688,0.000757,0.011505
+QIM-DC,3,syntetyczne,h264_crf28,0.021364,0.021523,0.07488
+QIM-DC,3,syntetyczne,h264_crf33,0.140672,0.141875,0.233553
+QIM-DC,5,nagrania,h264_crf18,0.0,0.0,0.002577
+QIM-DC,5,nagrania,h264_crf23,0.000794,0.000879,0.037503
+QIM-DC,5,nagrania,h264_crf28,0.030314,0.030673,0.152102
+QIM-DC,5,nagrania,h264_crf33,0.202562,0.202377,0.327118
+QIM-DC,5,syntetyczne,h264_crf18,0.0,0.0,0.000271
+QIM-DC,5,syntetyczne,h264_crf23,7.9e-05,5.8e-05,0.011505
+QIM-DC,5,syntetyczne,h264_crf28,0.007465,0.007652,0.07488
+QIM-DC,5,syntetyczne,h264_crf33,0.094039,0.093801,0.233553
+QIM-DC,9,nagrania,h264_crf18,0.0,0.0,0.002577
+QIM-DC,9,nagrania,h264_crf23,1.9e-05,4e-05,0.037503
+QIM-DC,9,nagrania,h264_crf28,0.008229,0.008347,0.152102
+QIM-DC,9,nagrania,h264_crf33,0.140095,0.138806,0.327118
+QIM-DC,9,syntetyczne,h264_crf18,0.0,0.0,0.000271
+QIM-DC,9,syntetyczne,h264_crf23,0.0,0.0,0.011505
+QIM-DC,9,syntetyczne,h264_crf28,0.001326,0.001213,0.07488
+QIM-DC,9,syntetyczne,h264_crf33,0.047424,0.047211,0.233553
+QIM-DC,15,nagrania,h264_crf18,0.0,0.0,0.002577
+QIM-DC,15,nagrania,h264_crf23,0.0,1e-06,0.037503
+QIM-DC,15,nagrania,h264_crf28,0.001831,0.001572,0.152102
+QIM-DC,15,nagrania,h264_crf33,0.085227,0.085113,0.327118
+QIM-DC,15,syntetyczne,h264_crf18,0.0,0.0,0.000271
+QIM-DC,15,syntetyczne,h264_crf23,0.0,0.0,0.011505
+QIM-DC,15,syntetyczne,h264_crf28,0.00011,9.5e-05,0.07488
+QIM-DC,15,syntetyczne,h264_crf33,0.02036,0.020925,0.233553
+para DCT,1,nagrania,h264_crf18,0.017095,,0.017095
+para DCT,1,nagrania,h264_crf23,0.126673,,0.126673
+para DCT,1,nagrania,h264_crf28,0.336261,,0.336261
+para DCT,1,nagrania,h264_crf33,0.477633,,0.477633
+para DCT,1,syntetyczne,h264_crf18,0.007918,,0.007918
+para DCT,1,syntetyczne,h264_crf23,0.053154,,0.053154
+para DCT,1,syntetyczne,h264_crf28,0.167612,,0.167612
+para DCT,1,syntetyczne,h264_crf33,0.481337,,0.481337
+para DCT,3,nagrania,h264_crf18,0.00102,0.000966,0.017095
+para DCT,3,nagrania,h264_crf23,0.048968,0.047655,0.126673
+para DCT,3,nagrania,h264_crf28,0.263965,0.265027,0.336261
+para DCT,3,nagrania,h264_crf33,0.466966,0.466492,0.477633
+para DCT,3,syntetyczne,h264_crf18,0.000391,0.000365,0.007918
+para DCT,3,syntetyczne,h264_crf23,0.012405,0.0123,0.053154
+para DCT,3,syntetyczne,h264_crf28,0.088457,0.086495,0.167612
+para DCT,3,syntetyczne,h264_crf33,0.473958,0.472075,0.481337
+para DCT,5,nagrania,h264_crf18,6.8e-05,6.6e-05,0.017095
+para DCT,5,nagrania,h264_crf23,0.020676,0.020528,0.126673
+para DCT,5,nagrania,h264_crf28,0.216977,0.218269,0.336261
+para DCT,5,nagrania,h264_crf33,0.460759,0.458168,0.477633
+para DCT,5,syntetyczne,h264_crf18,1e-05,1.9e-05,0.007918
+para DCT,5,syntetyczne,h264_crf23,0.003451,0.003436,0.053154
+para DCT,5,syntetyczne,h264_crf28,0.052872,0.052038,0.167612
+para DCT,5,syntetyczne,h264_crf33,0.470839,0.465179,0.481337
+para DCT,9,nagrania,h264_crf18,0.0,0.0,0.017095
+para DCT,9,nagrania,h264_crf23,0.004991,0.004648,0.126673
+para DCT,9,nagrania,h264_crf28,0.158049,0.157438,0.336261
+para DCT,9,nagrania,h264_crf33,0.448513,0.445232,0.477633
+para DCT,9,syntetyczne,h264_crf18,0.0,0.0,0.007918
+para DCT,9,syntetyczne,h264_crf23,0.000284,0.000314,0.053154
+para DCT,9,syntetyczne,h264_crf28,0.023466,0.023052,0.167612
+para DCT,9,syntetyczne,h264_crf33,0.465369,0.45452,0.481337
+para DCT,15,nagrania,h264_crf18,0.0,0.0,0.017095
+para DCT,15,nagrania,h264_crf23,0.000647,0.000636,0.126673
+para DCT,15,nagrania,h264_crf28,0.103078,0.104368,0.336261
+para DCT,15,nagrania,h264_crf33,0.436679,0.430333,0.477633
+para DCT,15,syntetyczne,h264_crf18,0.0,0.0,0.007918
+para DCT,15,syntetyczne,h264_crf23,1.6e-05,1e-05,0.053154
+para DCT,15,syntetyczne,h264_crf28,0.008933,0.008345,0.167612
+para DCT,15,syntetyczne,h264_crf33,0.455587,0.44235,0.481337
