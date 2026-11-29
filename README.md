@@ -1,4 +1,4 @@
-# stegvid — znak z Laboratorium 2 w wideo, odporny na H.264 dzięki redundancji czasowej
+# stegvid - steganografia wideo odporna na kompresję H.264
 
 Mini-projekt z przedmiotu *Cyfrowe znaki wodne i steganografia*.
 Zespół: Kamil Pustelnik, Adam Pliszka.
@@ -55,10 +55,10 @@ Osobne kroki:
 ```bash
 python -m stegvid embed   -i data/chmury.mkv -m "tajne" -o stego.mp4 --crf 23
 python -m stegvid extract -i stego.mp4
-python -m stegvid embed   -i data/chmury.mkv -m "tajne" -o stego.mkv     # bezstratnie (FFV1)
+python -m stegvid embed   -i data/chmury.mkv -m "tajne" -o stego.mkv     # zapis bezstratny (FFV1)
 ```
 
-| parametr | domyślnie | znaczenie |
+| parametr | wartość domyślna | znaczenie |
 |---|---|---|
 | `-i/--input` | — | wideo wejściowe (dowolny format czytany przez ffmpeg; wymiary parzyste) |
 | `-m/--message` | — | tekst do ukrycia (UTF-8) |

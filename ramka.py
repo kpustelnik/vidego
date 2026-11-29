@@ -46,7 +46,7 @@ def run_clip(clip):
             stego_y, frame_bits, m = embed_message(a, video.y, payload)
             for ch, crf in CHANNELS.items():
                 seen = h264_channel(video.with_y(stego_y), crf)[0].y
-                got, bits, _, status = read_message(a, seen)
+                got, bits, _, _ = read_message(a, seen)
                 frame_ber = float(np.mean(bits != frame_bits)) if bits is not None and bits.size == frame_bits.size else None
                 if got is None and bits is None:
                     outcome = "zły nagłówek"

@@ -54,7 +54,7 @@ def run(job):
                 blok = blockiness(st) - blok0
                 for ch, crf in CHANNELS.items():
                     seen = h264_channel(video.with_y(st), crf)[0].y
-                    out, raw = m.extract(seen, n, seed, return_raw=True)
+                    out, raw = m.extract_raw(seen, n, seed)
                     rows.append(dict(dane=dane, klip=os.path.basename(path)[:-4], ziarno=seed, delta_bazowa=base, a=a,
                                      delta_siatki=round(base / a, 2), R=r, kanal=ch, psnr=round(psnr, 3),
                                      blokowosc=round(blok, 4), ber=round(ber(bits, out), 6),
