@@ -1,0 +1,127 @@
+dane,metoda,sila,R,kanal,psnr,ssim,blok_embed,blok_crf23,ber
+syntetyczne,QIM-DC,96,1,brak_zmian,37.353,0.94562,3.3019,0.6961,
+syntetyczne,QIM-DC,64,1,brak_zmian,40.514,0.9728,2.1831,0.3097,
+syntetyczne,para DCT,30,1,brak_zmian,38.996,0.9007,2.019,0.3707,
+syntetyczne,QIM-DC,96,1,h264_crf18,,,,,0.000271
+syntetyczne,QIM-DC,96,1,h264_crf23,,,,,0.011505
+syntetyczne,QIM-DC,96,1,h264_crf28,,,,,0.07488
+syntetyczne,QIM-DC,96,1,h264_crf33,,,,,0.233553
+syntetyczne,QIM-DC,96,3,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,96,3,h264_crf23,,,,,0.000688
+syntetyczne,QIM-DC,96,3,h264_crf28,,,,,0.021364
+syntetyczne,QIM-DC,96,3,h264_crf33,,,,,0.140672
+syntetyczne,QIM-DC,96,5,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,96,5,h264_crf23,,,,,7.9e-05
+syntetyczne,QIM-DC,96,5,h264_crf28,,,,,0.007465
+syntetyczne,QIM-DC,96,5,h264_crf33,,,,,0.094039
+syntetyczne,QIM-DC,96,9,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,96,9,h264_crf23,,,,,0.0
+syntetyczne,QIM-DC,96,9,h264_crf28,,,,,0.001326
+syntetyczne,QIM-DC,96,9,h264_crf33,,,,,0.047424
+syntetyczne,QIM-DC,96,15,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,96,15,h264_crf23,,,,,0.0
+syntetyczne,QIM-DC,96,15,h264_crf28,,,,,0.00011
+syntetyczne,QIM-DC,96,15,h264_crf33,,,,,0.02036
+syntetyczne,QIM-DC,64,1,h264_crf18,,,,,0.004912
+syntetyczne,QIM-DC,64,1,h264_crf23,,,,,0.044457
+syntetyczne,QIM-DC,64,1,h264_crf28,,,,,0.148536
+syntetyczne,QIM-DC,64,1,h264_crf33,,,,,0.317309
+syntetyczne,QIM-DC,64,3,h264_crf18,,,,,0.000129
+syntetyczne,QIM-DC,64,3,h264_crf23,,,,,0.00922
+syntetyczne,QIM-DC,64,3,h264_crf28,,,,,0.069201
+syntetyczne,QIM-DC,64,3,h264_crf33,,,,,0.243134
+syntetyczne,QIM-DC,64,5,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,64,5,h264_crf23,,,,,0.002273
+syntetyczne,QIM-DC,64,5,h264_crf28,,,,,0.038557
+syntetyczne,QIM-DC,64,5,h264_crf33,,,,,0.194881
+syntetyczne,QIM-DC,64,9,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,64,9,h264_crf23,,,,,0.00018
+syntetyczne,QIM-DC,64,9,h264_crf28,,,,,0.015549
+syntetyczne,QIM-DC,64,9,h264_crf33,,,,,0.136752
+syntetyczne,QIM-DC,64,15,h264_crf18,,,,,0.0
+syntetyczne,QIM-DC,64,15,h264_crf23,,,,,0.0
+syntetyczne,QIM-DC,64,15,h264_crf28,,,,,0.00483
+syntetyczne,QIM-DC,64,15,h264_crf33,,,,,0.093197
+syntetyczne,para DCT,30,1,h264_crf18,,,,,0.007918
+syntetyczne,para DCT,30,1,h264_crf23,,,,,0.053154
+syntetyczne,para DCT,30,1,h264_crf28,,,,,0.167612
+syntetyczne,para DCT,30,1,h264_crf33,,,,,0.481337
+syntetyczne,para DCT,30,3,h264_crf18,,,,,0.000391
+syntetyczne,para DCT,30,3,h264_crf23,,,,,0.012405
+syntetyczne,para DCT,30,3,h264_crf28,,,,,0.088457
+syntetyczne,para DCT,30,3,h264_crf33,,,,,0.473958
+syntetyczne,para DCT,30,5,h264_crf18,,,,,1e-05
+syntetyczne,para DCT,30,5,h264_crf23,,,,,0.003451
+syntetyczne,para DCT,30,5,h264_crf28,,,,,0.052872
+syntetyczne,para DCT,30,5,h264_crf33,,,,,0.470839
+syntetyczne,para DCT,30,9,h264_crf18,,,,,0.0
+syntetyczne,para DCT,30,9,h264_crf23,,,,,0.000284
+syntetyczne,para DCT,30,9,h264_crf28,,,,,0.023466
+syntetyczne,para DCT,30,9,h264_crf33,,,,,0.465369
+syntetyczne,para DCT,30,15,h264_crf18,,,,,0.0
+syntetyczne,para DCT,30,15,h264_crf23,,,,,1.6e-05
+syntetyczne,para DCT,30,15,h264_crf28,,,,,0.008933
+syntetyczne,para DCT,30,15,h264_crf33,,,,,0.455587
+nagrania,QIM-DC,96,1,brak_zmian,37.297,0.97186,1.758,0.3782,
+nagrania,QIM-DC,64,1,brak_zmian,40.733,0.98643,0.9908,0.0989,
+nagrania,para DCT,30,1,brak_zmian,36.835,0.94539,1.4329,0.3177,
+nagrania,QIM-DC,96,1,h264_crf18,,,,,0.002577
+nagrania,QIM-DC,96,1,h264_crf23,,,,,0.037503
+nagrania,QIM-DC,96,1,h264_crf28,,,,,0.152102
+nagrania,QIM-DC,96,1,h264_crf33,,,,,0.327118
+nagrania,QIM-DC,96,3,h264_crf18,,,,,2.5e-05
+nagrania,QIM-DC,96,3,h264_crf23,,,,,0.00494
+nagrania,QIM-DC,96,3,h264_crf28,,,,,0.064656
+nagrania,QIM-DC,96,3,h264_crf33,,,,,0.25154
+nagrania,QIM-DC,96,5,h264_crf18,,,,,0.0
+nagrania,QIM-DC,96,5,h264_crf23,,,,,0.000794
+nagrania,QIM-DC,96,5,h264_crf28,,,,,0.030314
+nagrania,QIM-DC,96,5,h264_crf33,,,,,0.202562
+nagrania,QIM-DC,96,9,h264_crf18,,,,,0.0
+nagrania,QIM-DC,96,9,h264_crf23,,,,,1.9e-05
+nagrania,QIM-DC,96,9,h264_crf28,,,,,0.008229
+nagrania,QIM-DC,96,9,h264_crf33,,,,,0.140095
+nagrania,QIM-DC,96,15,h264_crf18,,,,,0.0
+nagrania,QIM-DC,96,15,h264_crf23,,,,,0.0
+nagrania,QIM-DC,96,15,h264_crf28,,,,,0.001831
+nagrania,QIM-DC,96,15,h264_crf33,,,,,0.085227
+nagrania,QIM-DC,64,1,h264_crf18,,,,,0.017635
+nagrania,QIM-DC,64,1,h264_crf23,,,,,0.112269
+nagrania,QIM-DC,64,1,h264_crf28,,,,,0.263236
+nagrania,QIM-DC,64,1,h264_crf33,,,,,0.429713
+nagrania,QIM-DC,64,3,h264_crf18,,,,,0.001152
+nagrania,QIM-DC,64,3,h264_crf23,,,,,0.037882
+nagrania,QIM-DC,64,3,h264_crf28,,,,,0.17316
+nagrania,QIM-DC,64,3,h264_crf33,,,,,0.394889
+nagrania,QIM-DC,64,5,h264_crf18,,,,,5.3e-05
+nagrania,QIM-DC,64,5,h264_crf23,,,,,0.015099
+nagrania,QIM-DC,64,5,h264_crf28,,,,,0.122006
+nagrania,QIM-DC,64,5,h264_crf33,,,,,0.369839
+nagrania,QIM-DC,64,9,h264_crf18,,,,,0.0
+nagrania,QIM-DC,64,9,h264_crf23,,,,,0.003106
+nagrania,QIM-DC,64,9,h264_crf28,,,,,0.066496
+nagrania,QIM-DC,64,9,h264_crf33,,,,,0.33572
+nagrania,QIM-DC,64,15,h264_crf18,,,,,0.0
+nagrania,QIM-DC,64,15,h264_crf23,,,,,0.000505
+nagrania,QIM-DC,64,15,h264_crf28,,,,,0.029135
+nagrania,QIM-DC,64,15,h264_crf33,,,,,0.29053
+nagrania,para DCT,30,1,h264_crf18,,,,,0.017095
+nagrania,para DCT,30,1,h264_crf23,,,,,0.126673
+nagrania,para DCT,30,1,h264_crf28,,,,,0.336261
+nagrania,para DCT,30,1,h264_crf33,,,,,0.477633
+nagrania,para DCT,30,3,h264_crf18,,,,,0.00102
+nagrania,para DCT,30,3,h264_crf23,,,,,0.048968
+nagrania,para DCT,30,3,h264_crf28,,,,,0.263965
+nagrania,para DCT,30,3,h264_crf33,,,,,0.466966
+nagrania,para DCT,30,5,h264_crf18,,,,,6.8e-05
+nagrania,para DCT,30,5,h264_crf23,,,,,0.020676
+nagrania,para DCT,30,5,h264_crf28,,,,,0.216977
+nagrania,para DCT,30,5,h264_crf33,,,,,0.460759
+nagrania,para DCT,30,9,h264_crf18,,,,,0.0
+nagrania,para DCT,30,9,h264_crf23,,,,,0.004991
+nagrania,para DCT,30,9,h264_crf28,,,,,0.158049
+nagrania,para DCT,30,9,h264_crf33,,,,,0.448513
+nagrania,para DCT,30,15,h264_crf18,,,,,0.0
+nagrania,para DCT,30,15,h264_crf23,,,,,0.000647
+nagrania,para DCT,30,15,h264_crf28,,,,,0.103078
+nagrania,para DCT,30,15,h264_crf33,,,,,0.436679
