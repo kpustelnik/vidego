@@ -1,0 +1,241 @@
+clip,seed,dlugosc_B,R,kanal,wynik,ber_ramki,akceptacja_zlym_kluczem
+gladki,2026,64,97,brak_zmian,poprawna,0.0,0
+gladki,2026,64,97,h264_crf18,poprawna,0.0,0
+gladki,2026,64,97,h264_crf23,poprawna,0.0,0
+gladki,2026,64,97,h264_crf28,poprawna,0.0,0
+gladki,2026,64,97,h264_crf33,poprawna,0.0,0
+gladki,2026,256,31,brak_zmian,poprawna,0.0,0
+gladki,2026,256,31,h264_crf18,poprawna,0.0,0
+gladki,2026,256,31,h264_crf23,poprawna,0.0,0
+gladki,2026,256,31,h264_crf28,poprawna,0.0,0
+gladki,2026,256,31,h264_crf33,odrzucona przez HMAC,0.000422,0
+gladki,2026,1024,7,brak_zmian,poprawna,0.0,0
+gladki,2026,1024,7,h264_crf18,poprawna,0.0,0
+gladki,2026,1024,7,h264_crf23,poprawna,0.0,0
+gladki,2026,1024,7,h264_crf28,poprawna,0.0,0
+gladki,2026,1024,7,h264_crf33,odrzucona przez HMAC,0.043468,0
+gladki,2026,4096,1,brak_zmian,poprawna,0.0,0
+gladki,2026,4096,1,h264_crf18,poprawna,0.0,0
+gladki,2026,4096,1,h264_crf23,odrzucona przez HMAC,0.001934,0
+gladki,2026,4096,1,h264_crf28,odrzucona przez HMAC,0.069391,0
+gladki,2026,4096,1,h264_crf33,odrzucona przez HMAC,0.231957,0
+gladki,2027,64,97,brak_zmian,poprawna,0.0,0
+gladki,2027,64,97,h264_crf18,poprawna,0.0,0
+gladki,2027,64,97,h264_crf23,poprawna,0.0,0
+gladki,2027,64,97,h264_crf28,poprawna,0.0,0
+gladki,2027,64,97,h264_crf33,poprawna,0.0,0
+gladki,2027,256,31,brak_zmian,poprawna,0.0,0
+gladki,2027,256,31,h264_crf18,poprawna,0.0,0
+gladki,2027,256,31,h264_crf23,poprawna,0.0,0
+gladki,2027,256,31,h264_crf28,poprawna,0.0,0
+gladki,2027,256,31,h264_crf33,poprawna,0.0,0
+gladki,2027,1024,7,brak_zmian,poprawna,0.0,0
+gladki,2027,1024,7,h264_crf18,poprawna,0.0,0
+gladki,2027,1024,7,h264_crf23,poprawna,0.0,0
+gladki,2027,1024,7,h264_crf28,poprawna,0.0,0
+gladki,2027,1024,7,h264_crf33,odrzucona przez HMAC,0.044525,0
+gladki,2027,4096,1,brak_zmian,poprawna,0.0,0
+gladki,2027,4096,1,h264_crf18,poprawna,0.0,0
+gladki,2027,4096,1,h264_crf23,odrzucona przez HMAC,0.001783,0
+gladki,2027,4096,1,h264_crf28,odrzucona przez HMAC,0.070388,0
+gladki,2027,4096,1,h264_crf33,odrzucona przez HMAC,0.231897,0
+gladki,2028,64,97,brak_zmian,poprawna,0.0,0
+gladki,2028,64,97,h264_crf18,poprawna,0.0,0
+gladki,2028,64,97,h264_crf23,poprawna,0.0,0
+gladki,2028,64,97,h264_crf28,poprawna,0.0,0
+gladki,2028,64,97,h264_crf33,poprawna,0.0,0
+gladki,2028,256,31,brak_zmian,poprawna,0.0,0
+gladki,2028,256,31,h264_crf18,poprawna,0.0,0
+gladki,2028,256,31,h264_crf23,poprawna,0.0,0
+gladki,2028,256,31,h264_crf28,poprawna,0.0,0
+gladki,2028,256,31,h264_crf33,poprawna,0.0,0
+gladki,2028,1024,7,brak_zmian,poprawna,0.0,0
+gladki,2028,1024,7,h264_crf18,poprawna,0.0,0
+gladki,2028,1024,7,h264_crf23,poprawna,0.0,0
+gladki,2028,1024,7,h264_crf28,poprawna,0.0,0
+gladki,2028,1024,7,h264_crf33,odrzucona przez HMAC,0.038416,0
+gladki,2028,4096,1,brak_zmian,poprawna,0.0,0
+gladki,2028,4096,1,h264_crf18,poprawna,0.0,0
+gladki,2028,4096,1,h264_crf23,odrzucona przez HMAC,0.001632,0
+gladki,2028,4096,1,h264_crf28,odrzucona przez HMAC,0.067124,0
+gladki,2028,4096,1,h264_crf33,odrzucona przez HMAC,0.226185,0
+grafika,2026,64,97,brak_zmian,poprawna,0.0,0
+grafika,2026,64,97,h264_crf18,poprawna,0.0,0
+grafika,2026,64,97,h264_crf23,poprawna,0.0,0
+grafika,2026,64,97,h264_crf28,poprawna,0.0,0
+grafika,2026,64,97,h264_crf33,poprawna,0.0,0
+grafika,2026,256,31,brak_zmian,poprawna,0.0,0
+grafika,2026,256,31,h264_crf18,poprawna,0.0,0
+grafika,2026,256,31,h264_crf23,poprawna,0.0,0
+grafika,2026,256,31,h264_crf28,poprawna,0.0,0
+grafika,2026,256,31,h264_crf33,poprawna,0.0,0
+grafika,2026,1024,7,brak_zmian,poprawna,0.0,0
+grafika,2026,1024,7,h264_crf18,poprawna,0.0,0
+grafika,2026,1024,7,h264_crf23,poprawna,0.0,0
+grafika,2026,1024,7,h264_crf28,odrzucona przez HMAC,0.004934,0
+grafika,2026,1024,7,h264_crf33,odrzucona przez HMAC,0.072721,0
+grafika,2026,4096,1,brak_zmian,poprawna,0.0,0
+grafika,2026,4096,1,h264_crf18,odrzucona przez HMAC,0.004171,0
+grafika,2026,4096,1,h264_crf23,odrzucona przez HMAC,0.046271,0
+grafika,2026,4096,1,h264_crf28,odrzucona przez HMAC,0.124275,0
+grafika,2026,4096,1,h264_crf33,odrzucona przez HMAC,0.294397,0
+grafika,2027,64,97,brak_zmian,poprawna,0.0,0
+grafika,2027,64,97,h264_crf18,poprawna,0.0,0
+grafika,2027,64,97,h264_crf23,poprawna,0.0,0
+grafika,2027,64,97,h264_crf28,poprawna,0.0,0
+grafika,2027,64,97,h264_crf33,poprawna,0.0,0
+grafika,2027,256,31,brak_zmian,poprawna,0.0,0
+grafika,2027,256,31,h264_crf18,poprawna,0.0,0
+grafika,2027,256,31,h264_crf23,poprawna,0.0,0
+grafika,2027,256,31,h264_crf28,poprawna,0.0,0
+grafika,2027,256,31,h264_crf33,odrzucona przez HMAC,0.000845,0
+grafika,2027,1024,7,brak_zmian,poprawna,0.0,0
+grafika,2027,1024,7,h264_crf18,poprawna,0.0,0
+grafika,2027,1024,7,h264_crf23,odrzucona przez HMAC,0.000235,0
+grafika,2027,1024,7,h264_crf28,odrzucona przez HMAC,0.003877,0
+grafika,2027,1024,7,h264_crf33,odrzucona przez HMAC,0.069079,0
+grafika,2027,4096,1,brak_zmian,poprawna,0.0,0
+grafika,2027,4096,1,h264_crf18,odrzucona przez HMAC,0.004231,0
+grafika,2027,4096,1,h264_crf23,odrzucona przez HMAC,0.046361,0
+grafika,2027,4096,1,h264_crf28,odrzucona przez HMAC,0.129987,0
+grafika,2027,4096,1,h264_crf33,odrzucona przez HMAC,0.300079,0
+grafika,2028,64,97,brak_zmian,poprawna,0.0,0
+grafika,2028,64,97,h264_crf18,poprawna,0.0,0
+grafika,2028,64,97,h264_crf23,poprawna,0.0,0
+grafika,2028,64,97,h264_crf28,poprawna,0.0,0
+grafika,2028,64,97,h264_crf33,poprawna,0.0,0
+grafika,2028,256,31,brak_zmian,poprawna,0.0,0
+grafika,2028,256,31,h264_crf18,poprawna,0.0,0
+grafika,2028,256,31,h264_crf23,poprawna,0.0,0
+grafika,2028,256,31,h264_crf28,poprawna,0.0,0
+grafika,2028,256,31,h264_crf33,odrzucona przez HMAC,0.000422,0
+grafika,2028,1024,7,brak_zmian,poprawna,0.0,0
+grafika,2028,1024,7,h264_crf18,poprawna,0.0,0
+grafika,2028,1024,7,h264_crf23,poprawna,0.0,0
+grafika,2028,1024,7,h264_crf28,odrzucona przez HMAC,0.003759,0
+grafika,2028,1024,7,h264_crf33,odrzucona przez HMAC,0.069196,0
+grafika,2028,4096,1,brak_zmian,poprawna,0.0,0
+grafika,2028,4096,1,h264_crf18,odrzucona przez HMAC,0.004926,0
+grafika,2028,4096,1,h264_crf23,odrzucona przez HMAC,0.047903,0
+grafika,2028,4096,1,h264_crf28,odrzucona przez HMAC,0.12772,0
+grafika,2028,4096,1,h264_crf33,odrzucona przez HMAC,0.298084,0
+tekstura,2026,64,97,brak_zmian,poprawna,0.0,0
+tekstura,2026,64,97,h264_crf18,poprawna,0.0,0
+tekstura,2026,64,97,h264_crf23,poprawna,0.0,0
+tekstura,2026,64,97,h264_crf28,poprawna,0.0,0
+tekstura,2026,64,97,h264_crf33,poprawna,0.0,0
+tekstura,2026,256,31,brak_zmian,poprawna,0.0,0
+tekstura,2026,256,31,h264_crf18,poprawna,0.0,0
+tekstura,2026,256,31,h264_crf23,poprawna,0.0,0
+tekstura,2026,256,31,h264_crf28,poprawna,0.0,0
+tekstura,2026,256,31,h264_crf33,odrzucona przez HMAC,,0
+tekstura,2026,1024,7,brak_zmian,poprawna,0.0,0
+tekstura,2026,1024,7,h264_crf18,poprawna,0.0,0
+tekstura,2026,1024,7,h264_crf23,poprawna,0.0,0
+tekstura,2026,1024,7,h264_crf28,odrzucona przez HMAC,0.012805,0
+tekstura,2026,1024,7,h264_crf33,odrzucona przez HMAC,0.171288,0
+tekstura,2026,4096,1,brak_zmian,poprawna,0.0,0
+tekstura,2026,4096,1,h264_crf18,odrzucona przez HMAC,0.000453,0
+tekstura,2026,4096,1,h264_crf23,odrzucona przez HMAC,0.037415,0
+tekstura,2026,4096,1,h264_crf28,odrzucona przez HMAC,0.192547,0
+tekstura,2026,4096,1,h264_crf33,zły nagłówek,,0
+tekstura,2027,64,97,brak_zmian,poprawna,0.0,0
+tekstura,2027,64,97,h264_crf18,poprawna,0.0,0
+tekstura,2027,64,97,h264_crf23,poprawna,0.0,0
+tekstura,2027,64,97,h264_crf28,poprawna,0.0,0
+tekstura,2027,64,97,h264_crf33,odrzucona przez HMAC,,0
+tekstura,2027,256,31,brak_zmian,poprawna,0.0,0
+tekstura,2027,256,31,h264_crf18,poprawna,0.0,0
+tekstura,2027,256,31,h264_crf23,poprawna,0.0,0
+tekstura,2027,256,31,h264_crf28,poprawna,0.0,0
+tekstura,2027,256,31,h264_crf33,odrzucona przez HMAC,0.021115,0
+tekstura,2027,1024,7,brak_zmian,poprawna,0.0,0
+tekstura,2027,1024,7,h264_crf18,poprawna,0.0,0
+tekstura,2027,1024,7,h264_crf23,poprawna,0.0,0
+tekstura,2027,1024,7,h264_crf28,odrzucona przez HMAC,0.014098,0
+tekstura,2027,1024,7,h264_crf33,odrzucona przez HMAC,0.168116,0
+tekstura,2027,4096,1,brak_zmian,poprawna,0.0,0
+tekstura,2027,4096,1,h264_crf18,odrzucona przez HMAC,0.000756,0
+tekstura,2027,4096,1,h264_crf23,odrzucona przez HMAC,0.035904,0
+tekstura,2027,4096,1,h264_crf28,odrzucona przez HMAC,0.187168,0
+tekstura,2027,4096,1,h264_crf33,odrzucona przez HMAC,0.36001,0
+tekstura,2028,64,97,brak_zmian,poprawna,0.0,0
+tekstura,2028,64,97,h264_crf18,poprawna,0.0,0
+tekstura,2028,64,97,h264_crf23,poprawna,0.0,0
+tekstura,2028,64,97,h264_crf28,poprawna,0.0,0
+tekstura,2028,64,97,h264_crf33,poprawna,0.0,0
+tekstura,2028,256,31,brak_zmian,poprawna,0.0,0
+tekstura,2028,256,31,h264_crf18,poprawna,0.0,0
+tekstura,2028,256,31,h264_crf23,poprawna,0.0,0
+tekstura,2028,256,31,h264_crf28,poprawna,0.0,0
+tekstura,2028,256,31,h264_crf33,odrzucona przez HMAC,0.015625,0
+tekstura,2028,1024,7,brak_zmian,poprawna,0.0,0
+tekstura,2028,1024,7,h264_crf18,poprawna,0.0,0
+tekstura,2028,1024,7,h264_crf23,poprawna,0.0,0
+tekstura,2028,1024,7,h264_crf28,odrzucona przez HMAC,0.015273,0
+tekstura,2028,1024,7,h264_crf33,zły nagłówek,,0
+tekstura,2028,4096,1,brak_zmian,poprawna,0.0,0
+tekstura,2028,4096,1,h264_crf18,odrzucona przez HMAC,0.000695,0
+tekstura,2028,4096,1,h264_crf23,odrzucona przez HMAC,0.03663,0
+tekstura,2028,4096,1,h264_crf28,odrzucona przez HMAC,0.185959,0
+tekstura,2028,4096,1,h264_crf33,odrzucona przez HMAC,0.35457,0
+chmury,2026,64,97,brak_zmian,poprawna,0.0,0
+chmury,2026,64,97,h264_crf18,poprawna,0.0,0
+chmury,2026,64,97,h264_crf23,poprawna,0.0,0
+chmury,2026,64,97,h264_crf28,poprawna,0.0,0
+chmury,2026,64,97,h264_crf33,poprawna,0.0,0
+chmury,2026,256,31,brak_zmian,poprawna,0.0,0
+chmury,2026,256,31,h264_crf18,poprawna,0.0,0
+chmury,2026,256,31,h264_crf23,poprawna,0.0,0
+chmury,2026,256,31,h264_crf28,poprawna,0.0,0
+chmury,2026,256,31,h264_crf33,poprawna,0.0,0
+chmury,2026,1024,7,brak_zmian,poprawna,0.0,0
+chmury,2026,1024,7,h264_crf18,poprawna,0.0,0
+chmury,2026,1024,7,h264_crf23,poprawna,0.0,0
+chmury,2026,1024,7,h264_crf28,poprawna,0.0,0
+chmury,2026,1024,7,h264_crf33,odrzucona przez HMAC,0.038416,0
+chmury,2026,4096,1,brak_zmian,poprawna,0.0,0
+chmury,2026,4096,1,h264_crf18,poprawna,0.0,0
+chmury,2026,4096,1,h264_crf23,odrzucona przez HMAC,0.000302,0
+chmury,2026,4096,1,h264_crf28,odrzucona przez HMAC,0.02856,0
+chmury,2026,4096,1,h264_crf33,odrzucona przez HMAC,0.206933,0
+chmury,2027,64,97,brak_zmian,poprawna,0.0,0
+chmury,2027,64,97,h264_crf18,poprawna,0.0,0
+chmury,2027,64,97,h264_crf23,poprawna,0.0,0
+chmury,2027,64,97,h264_crf28,poprawna,0.0,0
+chmury,2027,64,97,h264_crf33,poprawna,0.0,0
+chmury,2027,256,31,brak_zmian,poprawna,0.0,0
+chmury,2027,256,31,h264_crf18,poprawna,0.0,0
+chmury,2027,256,31,h264_crf23,poprawna,0.0,0
+chmury,2027,256,31,h264_crf28,poprawna,0.0,0
+chmury,2027,256,31,h264_crf33,odrzucona przez HMAC,0.000422,0
+chmury,2027,1024,7,brak_zmian,poprawna,0.0,0
+chmury,2027,1024,7,h264_crf18,poprawna,0.0,0
+chmury,2027,1024,7,h264_crf23,poprawna,0.0,0
+chmury,2027,1024,7,h264_crf28,poprawna,0.0,0
+chmury,2027,1024,7,h264_crf33,odrzucona przez HMAC,0.037711,0
+chmury,2027,4096,1,brak_zmian,poprawna,0.0,0
+chmury,2027,4096,1,h264_crf18,poprawna,0.0,0
+chmury,2027,4096,1,h264_crf23,odrzucona przez HMAC,0.000514,0
+chmury,2027,4096,1,h264_crf28,odrzucona przez HMAC,0.02717,0
+chmury,2027,4096,1,h264_crf33,odrzucona przez HMAC,0.198773,0
+chmury,2028,64,97,brak_zmian,poprawna,0.0,0
+chmury,2028,64,97,h264_crf18,poprawna,0.0,0
+chmury,2028,64,97,h264_crf23,poprawna,0.0,0
+chmury,2028,64,97,h264_crf28,poprawna,0.0,0
+chmury,2028,64,97,h264_crf33,poprawna,0.0,0
+chmury,2028,256,31,brak_zmian,poprawna,0.0,0
+chmury,2028,256,31,h264_crf18,poprawna,0.0,0
+chmury,2028,256,31,h264_crf23,poprawna,0.0,0
+chmury,2028,256,31,h264_crf28,poprawna,0.0,0
+chmury,2028,256,31,h264_crf33,poprawna,0.0,0
+chmury,2028,1024,7,brak_zmian,poprawna,0.0,0
+chmury,2028,1024,7,h264_crf18,poprawna,0.0,0
+chmury,2028,1024,7,h264_crf23,poprawna,0.0,0
+chmury,2028,1024,7,h264_crf28,poprawna,0.0,0
+chmury,2028,1024,7,h264_crf33,odrzucona przez HMAC,0.038651,0
+chmury,2028,4096,1,brak_zmian,poprawna,0.0,0
+chmury,2028,4096,1,h264_crf18,poprawna,0.0,0
+chmury,2028,4096,1,h264_crf23,odrzucona przez HMAC,0.000544,0
+chmury,2028,4096,1,h264_crf28,odrzucona przez HMAC,0.029678,0
+chmury,2028,4096,1,h264_crf33,odrzucona przez HMAC,0.211194,0
