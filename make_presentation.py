@@ -273,11 +273,11 @@ def main():
 
     # 2. Problem i pytanie
     s = header(prs, 2, "Problem i pytanie badawcze",
-               f"Dane ukryte metodą LSB (w najmłodszych bitach pikseli) nie przetrwają nawet łagodnej kompresji H.264: przy CRF 18 BER = {pl(m(method=LSB, channel='h264_crf18'), 2)}, czyli poziom losowego zgadywania.")
+               f"Dane ukryte metodą LSB (w najmłodszych bitach pikseli) nie przetrwają nawet łagodnej kompresji H.264: przy CRF 18 BER = {pl(m(method=LSB, channel='h264_crf18'), 2)} - poziom losowego zgadywania.")
     bullets(s, 0.9 * CM, 4.6 * CM, 15.5 * CM, 11 * CM, [
         "Wideo prawie zawsze jest ponownie kompresowane|(zwykle do H.264) przy wysyłce przez komunikatory i serwisy.",
         "H.264 to nie tylko JPEG dla każdej klatki:|zaokrągla współczynniki, a do tego przewiduje bloki z poprzednich klatek i zapisuje tylko różnice.",
-        "Wideo ma coś, czego nie ma pojedynczy obraz:|dziesiątki klatek, czyli miejsce na kopie bitów.",
+        "Wideo ma coś, czego nie ma pojedynczy obraz:|dziesiątki klatek, a w nich miejsce na kopie bitów.",
         "BER|to odsetek błędnie odczytanych bitów: 0 oznacza bezbłędny odczyt, a 0,5 poziom losowego zgadywania.",
     ], size=17)
     box(s, 17.6 * CM, 4.8 * CM, 15 * CM, 5.4 * CM,
@@ -285,23 +285,22 @@ def main():
         "zmniejszają BER po H.264? Jaki jest tego koszt?", size=17)
     box(s, 17.6 * CM, 10.8 * CM, 15 * CM, 4.8 * CM,
         f"Założenia\nmetoda bazowa: QIM na DC (delta = {DELTA})\n"
-        "modyfikacja: zmieniamy tylko R, czyli liczbę kopii bitu\n"
+        "modyfikacja: zmieniamy tylko liczbę kopii bitu R\n"
         "porównanie: metoda pary DCT i LSB\nkanał: H.264, CRF 18-33; metryki: BER, PSNR, SSIM",
         fill=GRAY_L, size=15)
     notes(s,
           "Zacznijmy od problemu. Najprostsza metoda, LSB, ukrywa dane w najmłodszych bitach pikseli. W wideo "
-          "to nie działa: już przy CRF 18, czyli bardzo łagodnej kompresji, BER wynosi 0,48. BER to odsetek "
+          "to nie działa: już przy bardzo łagodnej kompresji, CRF 18, BER wynosi 0,48. BER to odsetek "
           "błędnie odczytanych bitów. Wartość 0 oznacza bezbłędny odczyt, a 0,5 oznacza, że odbiorca równie "
           "dobrze mógłby rzucać monetą.",
-          "Przyczyna jest taka, że H.264 zaokrągla, czyli kwantyzuje, współczynniki transformaty, a najmłodsze "
+          "Przyczyna jest taka, że H.264 zaokrągla (kwantyzuje) współczynniki transformaty, a najmłodsze "
           "bity pikseli giną już przy najmniejszym zaokrągleniu. Dodatkowo koder przewiduje bloki z poprzednich"
           " klatek i zapisuje tylko różnice. Wideo ma jednak coś, czego nie ma pojedynczy obraz: dziesiątki "
-          "klatek, czyli miejsce na kopie tego samego bitu.",
+          "klatek, a więc miejsce na kopie tego samego bitu.",
           "Stąd nasze pytanie badawcze: czy zapisanie każdego bitu w R blokach "
           "rozrzuconych po klatkach nagrania i odczyt przez głosowanie większościowe zmniejszają BER po H.264? "
           "I jaki jest tego koszt? Założenia zostały przedstawione na slajdzie. Metoda bazowa to QIM na DC z krokiem siatki delta równym 96. "
-          "Zmieniamy tylko jeden parametr: R, czyli liczbę kopii bitu. Wyniki porównujemy z dwiema metodami - parami DCT i LSB. "
-          "Warto nadmienić że: "
+          "Zmieniamy tylko jeden parametr: liczbę kopii bitu R. Wyniki porównujemy z dwiema metodami - parami DCT i LSB. "
           "CRF to parametr jakości kodera: im wyższa wartość, tym mocniejsza "
           "kompresja, gorsza jakość i mniejszy plik. Metryki jakości obrazu już znamy.")
 
@@ -336,7 +335,7 @@ def main():
           "Domena to współczynniki DCT, konkretnie DC, oraz czas. Celem jest ukryta komunikacja. "
           "Zmiany wykrywa HMAC, czyli kod uwierzytelniający wiadomość: kryptograficzna suma kontrolna liczona z"
           " tajnym kluczem. Bez klucza nie da się jej podrobić, a po zmianie choćby jednego bitu treści "
-          "przestaje się zgadzać. Odczyt jest ślepy, czyli nie wymaga oryginalnego nagrania.",
+          "przestaje się zgadzać. Odczyt jest ślepy: nie wymaga oryginalnego nagrania.",
 
           "W prawej tabeli przedstawiliśmy model komunikacji. Nośnik C to klip 352 na 288 pikseli, 50 klatek. Wiadomość M "
           "pakujemy w ramkę z podpisem. Osadzanie E to QIM z R kopiami każdego bitu. Klucz K to ziarno oraz"
@@ -346,8 +345,8 @@ def main():
           "nie atakuje wiadomości.",
 
           "Kod korekcyjny dodaje do wiadomości nadmiarowe bity, dzięki którym "
-          "odbiorca może naprawić część błędów. Nasza redundancja to najprostszy taki kod, czyli kod "
-          "powtórzeniowy: ten sam bit wysyłamy kilka razy. W metodzie brakuje czyli szyfrowania połączonego z uwierzytelnianiem.")
+          "odbiorca może naprawić część błędów. Nasza redundancja to najprostszy taki kod, kod "
+          "powtórzeniowy: ten sam bit wysyłamy kilka razy. W metodzie brakuje szyfrowania połączonego z uwierzytelnianiem.")
 
     # 4. Metoda
     s = header(prs, 4, "Metoda",
@@ -378,33 +377,33 @@ def main():
           "Tutaj przedstawiliśmy samą metodę na schemacie.",
 
           "Ramka składa się ze znacznika STG1, po którym "
-          "odbiorca poznaje, że poprawnie odczytał nagłówek, z długości wiadomości, z samej wiadomości, czyli "
-          "ładunku, oraz z tagu HMAC, pełniącego funkcję sumy kontrolnej.",
+          "odbiorca poznaje, że poprawnie odczytał nagłówek, z długości wiadomości, z samej wiadomości (ładunku) "
+          "oraz z tagu HMAC, pełniącego funkcję sumy kontrolnej.",
            
           "Każdy bit ramki powtarzamy"
-          " R razy, a nagłówek, czyli znacznik i długość, zawsze 51 razy.",
+          " R razy, a nagłówek (znacznik i długość) zawsze 51 razy.",
            
           "Cały klip traktujemy jako jedną pulę "
-          "79 200 bloków ze wszystkich 50 klatek. Permutacja wyznaczona z ziarna 2026, czyli pseudolosowa "
-          "kolejność tej puli, rozrzuca kopie po blokach 8 na 8 całego nagrania, zwykle w różnych klatkach. Nie"
+          "79 200 bloków ze wszystkich 50 klatek. Pseudolosowa kolejność tej puli, "
+          "wyznaczona z ziarna 2026, rozrzuca kopie po blokach 8 na 8 całego nagrania, zwykle w różnych klatkach. Nie"
           " wymuszamy osobnej klatki dla każdej kopii.",
 
           "W każdym bloku zmieniamy jeden współczynnik: DC, czyli składową opisującą średnią jasność bloku. QIM"
           " działa tak: mamy dwie siatki wartości o kroku delta, przesunięte względem siebie o pół kroku. Jedna"
           " siatka oznacza zero, druga jedynkę. Żeby zapisać bit, przesuwamy DC do najbliższego punktu "
           "właściwej siatki. Przy odczycie sprawdzamy, do której siatki DC leży bliżej. Bit przetrwa, jeśli kompresja przesunie DC o "
-          "mniej niż ćwierć kroku, czyli dla delty 96 o mniej niż 24. "
+          "mniej niż ćwierć kroku: dla delty 96 o mniej niż 24. "
           "Istnieje też wariant DC-QIM, czyli QIM z kompensacją zniekształceń, który przesuwa współczynnik tylko o część drogi zamiast w konkretny punkt siatki.",
 
           "Po kompresji odczytujemy wszystkie R kopii i wybieramy wartość, która występuje częściej. Na końcu "
           "sprawdzamy nagłówek i HMAC. Dla porównania tę samą modyfikację stosujemy do metody pary DCT. Używa "
-          "ona pary współczynników DCT średniej częstotliwości: U[2,3], czyli z wiersza 2 i kolumny 3 bloku, "
+          "ona pary współczynników DCT średniej częstotliwości: U[2,3] z wiersza 2 i kolumny 3 bloku "
           "oraz U[3,2]. Bit 1 zapisujemy tak, żeby pierwszy był większy od drugiego co najmniej o alfa, a bit 0"
           " odwrotnie. Przy odczycie wystarczy sprawdzić, który jest większy. Alfa to siła osadzania; w punkcie"
           " pracy wynosi 30.",
 
           "Na wycinku klatki widać różnicę. QIM na DC zmienia jasność całych "
-          "bloków, więc na gładkim tle widać blokowość, czyli granice między blokami 8 na 8. Metoda pary DCT "
+          "bloków, więc na gładkim tle widać granice między blokami 8 na 8, tak zwaną blokowość. Metoda pary DCT "
           "dodaje do każdego bloku drobny wzór.")
 
     # 5. Wybór parametrów na zbiorze deweloperskim + test + pierwszy pomiar + ryzyko
@@ -451,8 +450,8 @@ def main():
 
           "Cechy detektora wybraliśmy według najwyższego AUC. "
           "Dla QIM na DC wygrał wariant ze znakiem, który sprawdza, czy wartości DC "
-          "skupiają się dokładnie przy punktach siatki QIM, a nie tylko w jakimkolwiek regularnym rytmie. Dla "
-          "metody pary DCT wybraliśmy tolerancję 3,0, czyli dopuszczalne odchylenie różnicy pary współczynników"
+          "skupiają się dokładnie przy punktach siatki QIM; sam regularny rytm nie wystarcza. Dla "
+          "metody pary DCT wybraliśmy tolerancję 3,0. To dopuszczalne odchylenie różnicy pary współczynników"
           " od alfa, przy którym blok uznajemy za oznaczony.",
           
           "W tabeli przedstawiliśmy pierwszy pomiar z klipu tekstury, z jedną kopią każdego bitu. Bez kompresji "
@@ -485,15 +484,15 @@ def main():
          size=13, color=INK2)
     notes(s,
           "W eksperymencie używamy 4 klipów syntetycznych, wygenerowanych z użyciem FFMPEG. "
-          "Mają rozdzielczość CIF, czyli 352 na 288 pikseli, i po 50 klatek. "
+          "Mają rozdzielczość CIF, 352 na 288 pikseli, i po 50 klatek. "
           "Są to: gładki gradient, grafika, tekstura w postaci fraktala z przybliżaniem oraz chmury.",
 
           "W każdym klipie osadzamy dane z trzema różnymi ziarnami, a "
           "na koniec te same pomiary powtarzamy na czterech prawdziwych nagraniach z kamery.",
 
-          "Cała praca odbywa się w formacie, którego używa koder, czyli YUV 4:2:0 z 8 bitami na próbkę. Nie "
+          "Cała praca odbywa się w formacie, którego używa koder: YUV 4:2:0 z 8 bitami na próbkę. Nie "
           "konwertujemy klatek do RGB i z powrotem, bo samo zaokrąglanie przy takiej konwersji zmieniałoby "
-          "piksele. Dzięki temu jedynym źródłem zniekształceń jest badany kanał, czyli kompresja H.264, a na "
+          "piksele. Dzięki temu jedynym źródłem zniekształceń jest badany kanał, kompresja H.264, a na "
           "klipach syntetycznych w kanale bez zmian BER wynosi dokładnie 0.",
 
           "Eksperyment składa się z dwóch części. Pierwsza to przegląd siły osadzania przy jednej kopii: pięć wartości "
@@ -501,14 +500,14 @@ def main():
           "1, 3, 5, 9 i 15 w punkcie pracy obu metod. Punkt pracy to parametry wybrane do dalszych badań: "
           "delta 96 i alfa 30.",
 
-          "Każdy wariant przechodzi przez pięć kanałów. Pierwszy to FFV1, kodek bezstratny, czyli kanał, który "
+          "Każdy wariant przechodzi przez pięć kanałów. Pierwszy to FFV1, kodek bezstratny: ten kanał "
           "niczego nie zmienia. Pozostałe cztery to H.264 z CRF 18, 23, 28 i 33. Do kodowania używamy libx264, "
-          "otwartej implementacji H.264 dostępnej w FFMPEG, z presetem medium, czyli domyślnym ustawieniem "
+          "otwartej implementacji H.264 dostępnej w FFMPEG, z presetem medium, domyślnym ustawieniem "
           "równoważącym szybkość kodowania i rozmiar pliku. Razem daje to 1140 pomiarów.",
 
           "Mierzymy BER wiadomości, surowy BER pojedynczych kopii przed głosowaniem, MSE, PSNR, SSIM, blokowość, liczbę "
           "bitów na klatkę i przyrost rozmiaru pliku. SSIM lepiej niż PSNR oddaje to, co widzi człowiek, bo "
-          "porównuje strukturę obrazu, a nie pojedyncze piksele. Osobno badamy ramkę z HMAC oraz wykrywalność "
+          "porównuje strukturę obrazu zamiast pojedynczych pikseli. Osobno badamy ramkę z HMAC oraz wykrywalność "
           "prostym detektorem.",
 
           "Ciekawostka: powtarzalność nie była oczywista. Klip gładki pierwotnie tworzył generator gradients "
@@ -568,8 +567,8 @@ def main():
           "silnie karze drobny wzór, a słabo reaguje na przesunięcie jasności całych bloków.",
 
           "Dlatego dodaliśmy miarę blokowości: o ile skok jasności na granicach bloków jest większy niż wewnątrz "
-          "bloków, w porównaniu z oryginałem. Przy delcie 96 wynosi ona 3,30, a dla pary DCT 2,02, czyli QIM "
-          "jest o około 60 procent bardziej widoczna. Na zbiorze deweloperskim wybraliśmy też deltę o tej samej "
+          "bloków, w porównaniu z oryginałem. Przy delcie 96 wynosi ona 3,30, a dla pary DCT 2,02. QIM "
+          "jest więc o około 60 procent bardziej widoczna. Na zbiorze deweloperskim wybraliśmy też deltę o tej samej "
           "blokowości co para DCT, uzyskując wartość 64.",
 
           "Na lewym wykresie widoczne jest, że gdy na osi poziomej jest blokowość zamiast PSNR, obie metody leżą prawie na tej "
@@ -598,7 +597,7 @@ def main():
         f"{pl(p(15, 'h264_crf33'), 2)}); QIM: częściowo (BER spada z {pl(q(1, 'h264_crf33'), 2)} do {pl(q(15, 'h264_crf33'), 2)} przy R = 15).",
     ], size=13)
     notes(s,
-          "Przyszedł czas na główny wynik, czyli efekt modyfikacji.",
+          "Przechodzimy do głównego wyniku: efektu modyfikacji.",
           "Na osi poziomej są kanały od bezstratnego do CRF 33, na"
           " pionowej BER w skali logarytmicznej. Kolejne odcienie niebieskiego to coraz większe R, a szara "
           "linia przerywana to LSB.",
@@ -629,7 +628,7 @@ def main():
           " niższego PSNR. Zielone kwadraty to większe R przy delcie 96: PSNR się nie zmienia, a płacimy "
           "pojemnością. Przy każdym kwadracie podana jest liczba bitów na klatkę.",
           "Konkretnie: delta 128 obniża PSNR z 37,4 do 34,9 dB i daje BER 0,0025 przy CRF 23 oraz 0,037 przy "
-          "CRF 28. Trzy kopie przy delcie 96 dają 0,0007 i 0,021, czyli mniej i bez straty jakości, ale kosztem"
+          "CRF 28. Trzy kopie przy delcie 96 dają 0,0007 i 0,021. To mniej i bez straty jakości, ale kosztem"
           " 67 procent pojemności.",
           "Ogólna zasada: większy margines nie daje odporności za darmo, tylko przesuwa punkt kompromisu. "
           "Redundancja lepiej sprawdza się dla krótkich wiadomości, a większa delta wtedy, gdy potrzebujemy "
@@ -719,7 +718,7 @@ def main():
     s.shapes.add_picture("figures/pojemnosc.png", emu(13.9 * CM), emu(4.4 * CM), width=emu(19.3 * CM))
     text(s, 13.9 * CM, 14.4 * CM, 19.3 * CM, 3.6 * CM, [
         "Pojemność użyteczna (BER do 0,001): " + "; ".join(usable) + ".",
-        f"Granica Shannona dla QIM przy CRF 23: {sp(sh23)} bit/klatkę, czyli najlepszy możliwy kod korekcyjny "
+        f"Granica Shannona dla QIM przy CRF 23: {sp(sh23)} bit/klatkę: najlepszy możliwy kod korekcyjny "
         f"przeniósłby {pl(sh23 / (bpf / r23), 1)} razy więcej danych niż kod powtórzeniowy (R = {r23})."], size=12, color=INK2)
     text(s, 0.9 * CM, 14.6 * CM, 12.6 * CM, 3 * CM,
          "Maks. ładunek: wiadomość w ramce STG1 po odjęciu nagłówka (64 bity w 51 kopiach) i tagu HMAC (32 B).",
@@ -740,7 +739,7 @@ def main():
 
           "Wykres porównuje to z granicą Shannona, czyli z liczbą bitów, którą teoretycznie "
           "przeniósłby najlepszy możliwy kod korekcyjny przy zmierzonym surowym BER. Przy CRF 23 granica wynosi"
-          " 1440 bitów na klatkę, a kod powtórzeniowy przenosi 528, czyli 37 procent. Przy CRF 28 wykorzystuje "
+          " 1440 bitów na klatkę, a kod powtórzeniowy przenosi 528, 37 procent tej wartości. Przy CRF 28 wykorzystuje "
           "tylko 11 procent. Lepszy kod korekcyjny mógłby więc przenieść od 2,7 do około 9 razy więcej danych.")
 
     # 11. Warstwa kryptograficzna: ramka i HMAC
@@ -833,16 +832,16 @@ def main():
           
           "Dla metody pary DCT cechą jest odsetek bloków, w których różnica pary współczynników wynosi prawie dokładnie alfa.",
 
-          "Próg ustalamy wyłącznie na czystych klipach ze zbioru calibration. Następnie sprawdzamy go na same_test, czyli innych klipach z "
-          "tej samej rodziny, oraz na shifted_test, czyli klipach z innej rodziny. Rodzina to rodzaj generatora"
+          "Próg ustalamy wyłącznie na czystych klipach ze zbioru calibration. Następnie sprawdzamy go na same_test (inne klipy z "
+          "tej samej rodziny) oraz na shifted_test (klipy z innej rodziny). Rodzina to rodzaj generatora"
           " klipów: w rodzinie A są gradienty, szum i plansze testowe, w rodzinie B fraktale i gra w życie. "
           "Zajętość mówi, jaka część bloków, a dla LSB jaka część pikseli, niesie dane. Odpowiada liczbie bitów"
-          " na piksel, czyli bpp.",
+          " na piksel (bpp).",
   
           "Do opisu wyników używamy standardowych miar, liczonych dla klatek. TPR to odsetek wykrytych klatek z wiadomością, FPR to odsetek fałszywych alarmów wśród "
           "czystych klatek, a precision mówi, jaka część alarmów była trafna. Krzywa ROC pokazuje TPR i FPR dla"
           " wszystkich możliwych progów naraz, a AUC to pole pod nią: 1 oznacza idealne rozdzielenie, a 0,5 "
-          "zgadywanie, czyli przekątną wykresu.",
+          "zgadywanie: przekątną wykresu.",
 
           "Lewy wykres pokazuje krzywe ROC dla QIM przy pełnej zajętości. Bez kompresji"
           " i do CRF 23 włącznie AUC wynosi 1, a przy CRF 28 i 33 nadal 0,93 i 0,96, co jest ważną obserwacją: ślad "

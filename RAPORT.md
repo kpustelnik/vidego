@@ -7,7 +7,7 @@ Zespół: Kamil Pustelnik, Adam Pliszka.
 
 ## 1. Cel i pytanie badawcze
 
-Wideo publikowane w sieci prawie zawsze przechodzi przez kodek stratny, najczęściej jest to H.264. Kodek ten zaokrągla (kwantuje) współczynniki DCT mocniej niż JPEG i dodatkowo przewiduje bloki na podstawie poprzednich klatek. Przez to dane ukryte w obrazie łatwo giną. Wideo ma jednak cechę, której nie ma pojedynczy obraz: składa się z dziesiątek klatek, więc jest w nim dużo miejsca na **powtórzenie** tej samej informacji.
+Wideo publikowane w sieci prawie zawsze przechodzi przez kodek stratny, najczęściej jest to H.264. Kodek ten zaokrągla (kwantuje) współczynniki DCT mocniej niż JPEG i dodatkowo przewiduje bloki na podstawie poprzednich klatek. Przez to dane ukryte w obrazie łatwo giną. Wideo ma jednak cechę, której nie ma pojedynczy obraz: składa się z dziesiątek klatek, więc jest w nim dużo miejsca na powtórzenie tej samej informacji.
 
 > **Pytanie badawcze:** czy zapisanie każdego ukrytego bitu w R losowych blokach rozrzuconych po klatkach całego nagrania (redundancja czasowa) i odczyt przez głosowanie większościowe zmniejsza BER po kompresji H.264 - i jakim kosztem (pojemność, jakość obrazu)?
 
@@ -33,10 +33,10 @@ Nasz projekt skupia się na odporności w steganografii wideo z uwzględnieniem 
 | odczyt | bez oryginału (odczyt "ślepy"); odczytujemy bity wiadomości, a nie tylko wykrywamy obecność znaku |
 
 Te same cechy na czterech osiach opisu systemu ukrywania:
-- **widoczność:** zamierzony niewidoczny;
-- **odporność:** odporny tylko na wybrany kanał - H.264 do CRF 28 (przy CRF 33 zawodzi);
-- **detekcja:** bez materiału referencyjnego - odbiorca potrzebuje tylko wideo, ziarna i klucza;
-- **payload (ładunek):** wiadomość tekstowa, a nie tylko informacja "znak jest / nie ma".
+- widoczność: zamierzony niewidoczny;
+- odporność: odporny tylko na wybrany kanał - H.264 do CRF 28 (przy CRF 33 zawodzi);
+- detekcja: bez materiału referencyjnego - odbiorca potrzebuje tylko wideo, ziarna i klucza;
+- payload (ładunek): wiadomość tekstowa, więcej niż sama informacja "znak jest / nie ma".
 
 ### 1.2 Model komunikacji i zagrożeń
 
@@ -52,9 +52,9 @@ Model komunikacji w naszym systemie:
 | kanał A | kodowanie H.264 (CRF 18-33) i ponowne dekodowanie |
 | odczyt D | odczyt QIM, głosowanie większościowe, sprawdzenie nagłówka i HMAC |
 
-- **Kanał A jest aktywny, ale nie wrogi** - Ponowna kompresja zmienia dane, ale nie atakuje ich celowo.
-- **Obserwatora pasywnego modelujemy prostym detektorem**- Dla każdej klatki rozstrzygamy, czy pochodzi ona ze zwykłego nośnika, czy zawiera ukryte dane. Zna algorytm i jego parametry, ale nie zna ziarna, klucza HMAC ani oryginalnego wideo.
-- **Model zagrożeń:**
+- Kanał A jest aktywny, ale nie wrogi: ponowna kompresja zmienia dane, ale nie atakuje ich celowo.
+- Obserwatora pasywnego modelujemy prostym detektorem, który dla każdej klatki rozstrzyga, czy pochodzi ona ze zwykłego nośnika, czy zawiera ukryte dane. Obserwator zna algorytm i jego parametry, ale nie zna ziarna, klucza HMAC ani oryginalnego wideo.
+- Model zagrożeń:
   - algorytm jest jawny;
   - przeciwnik nie zna ziarna ani klucza HMAC i nie ma oryginalnego wideo.
 
@@ -66,24 +66,24 @@ Typowa kolejność warstw systemu ukrywania to: wiadomość, szyfrowanie uwierzy
 
 | warstwa | nasz projekt |
 |---|---|
-| ochrona treści (AEAD) | tylko uwierzytelnienie HMAC-SHA256, **bez szyfrowania** - to ograniczenie |
+| ochrona treści (AEAD) | tylko uwierzytelnienie HMAC-SHA256, bez szyfrowania - to ograniczenie |
 | ramka | STG1 + długość (4 bajty) + ładunek + tag HMAC; narzut 40 bajtów |
-| kod korekcyjny | **redundancja R z głosowaniem, czyli kod powtórzeniowy** - to badana modyfikacja |
+| kod korekcyjny | redundancja R z głosowaniem, czyli kod powtórzeniowy - to badana modyfikacja |
 | osadzanie | QIM na DC w blokach wybranych permutacją z ziarna |
 
 Nawet mały BER może zniszczyć nagłówek, długość albo tag. Dlatego nagłówek ramki zapisujemy z większą liczbą kopii (R = 51) niż resztę wiadomości. Hash, MAC i podpis cyfrowy odpowiadają na różne pytania. MAC wystarcza, bo nadawca i odbiorca dzielą tajny klucz, a publiczna weryfikacja nie jest potrzebna.
 
 ### 1.4 Kryteria oceny i reguła projektowa
 
-- **Nie ma jednej liczby opisującej "jakość ukrywania"**.
+- Nie ma jednej liczby opisującej "jakość ukrywania".
   Mierzymy osobno:
   - pojemność (ile bitów wiadomości mieści się w klatce),
   - zniekształcenie (MSE, PSNR, SSIM),
   - odporność (BER po kanale).
 
-  Do tego dochodzą metryki warstwy kryptograficznej (skuteczność odczytu ramki, wykrywanie uszkodzeń, fałszywa akceptacja) oraz wykrywalność mierzona detektorem (TP, TN, FP, FN, TPR, FPR, ROC, AUC). PSNR i SSIM opisują zniekształcenie, a nie bezpieczeństwo, dlatego wykrywalność mierzymy osobno.
+  Do tego dochodzą metryki warstwy kryptograficznej (skuteczność odczytu ramki, wykrywanie uszkodzeń, fałszywa akceptacja) oraz wykrywalność mierzona detektorem (TP, TN, FP, FN, TPR, FPR, ROC, AUC). PSNR i SSIM opisują zniekształcenie i nic nie mówią o bezpieczeństwie, dlatego wykrywalność mierzymy osobno.
 - Obie metody wypełniają te same 79 200 bloków i dostają ten sam kanał oraz te same klipy.
-- **Proces:**
+- Proces:
   1. Kanał: H.264 kwantuje współczynniki i przewiduje bloki między klatkami.
   2. Stabilna cecha: współczynnik DC i niskie częstotliwości są zwykle bardziej stabilne przy kompresji, ale ich zmiana jest bardziej widoczna.
   3. Reguła osadzania: QIM.
@@ -97,16 +97,16 @@ Nawet mały BER może zniszczyć nagłówek, długość albo tag. Dlatego nagł�
 ### 2.1 Metoda bazowa - QIM na współczynniku DC
 
 1. Klatkę dzielimy na bloki 8x8 pikseli składowej jasności Y.
-2. Dla bloku liczymy dwuwymiarową transformatę DCT (wariant ortonormalny) po odjęciu 128 od każdego piksela. Bit zapisujemy we współczynniku **DC**, czyli `c = U[0,0]`. DC opisuje średnią jasność bloku.
-3. **QIM z przesunięciem (dither modulation)** [1]: współczynnik przesuwamy do najbliższego punktu jednej z dwóch siatek. Obie siatki mają odstęp delta i są przesunięte względem siebie o delta/2:
+2. Dla bloku liczymy dwuwymiarową transformatę DCT (wariant ortonormalny) po odjęciu 128 od każdego piksela. Bit zapisujemy we współczynniku DC (`c = U[0,0]`). DC opisuje średnią jasność bloku.
+3. QIM z przesunięciem (dither modulation) [1]: współczynnik przesuwamy do najbliższego punktu jednej z dwóch siatek. Obie siatki mają odstęp delta i są przesunięte względem siebie o delta/2:
    - bit 0: punkty siatki leżą w miejscach `k * delta - delta/4` (k - dowolna liczba całkowita);
    - bit 1: punkty siatki leżą w miejscach `k * delta + delta/4`.
    Wzór: `c' = delta * round((c - d) / delta) + d`, gdzie `d = -delta/4` dla bitu 0 i `d = +delta/4` dla bitu 1.
 
-   **Uwaga o nazwie:** skrót "QIM-DC" oznacza w tym raporcie **QIM na współczynniku DC**. To nie jest DC-QIM (*distortion-compensated QIM*) z [1], czyli modyfikacja QIM, która używa większego kroku siatki i przesuwa współczynnik tylko o część drogi do punktu siatki: `c' = c + a * (q(c) - c)`, `0 < a < 1`. My stosujemy podstawową QIM z ditherem: współczynnik trafia dokładnie w punkt siatki (odpowiada to `a = 1`), bez kompensacji zniekształceń. Wariant z kompensacją sprawdziliśmy osobno - nie poprawia wyników.
+   Skrót "QIM-DC" oznacza w tym raporcie QIM na współczynniku DC. Nie należy go mylić z DC-QIM (*distortion-compensated QIM*) z [1] - modyfikacją QIM, która używa większego kroku siatki i przesuwa współczynnik tylko o część drogi do punktu siatki: `c' = c + a * (q(c) - c)`, `0 < a < 1`. My stosujemy podstawową QIM z ditherem: współczynnik trafia dokładnie w punkt siatki (odpowiada to `a = 1`), bez kompensacji zniekształceń. Wariant z kompensacją sprawdziliśmy osobno; nie poprawia wyników.
 4. Odwrotna DCT, dodanie 128, zaokrąglenie, obcięcie do zakresu 0-255, zapis jako uint8.
-5. **Odczyt:** liczymy DCT bloku i sprawdzamy, do której siatki współczynnik leży bliżej. Bit zostanie odczytany poprawnie, jeśli kanał przesunie współczynnik o mniej niż delta/4.
-6. **Pozycje bloków:** losowa permutacja wszystkich bloków sekwencji (50 klatek x 36 x 44 = 79 200 bloków) wyznaczona z ziarna 2026.
+5. Odczyt: liczymy DCT bloku i sprawdzamy, do której siatki współczynnik leży bliżej. Bit zostanie odczytany poprawnie, jeśli kanał przesunie współczynnik o mniej niż delta/4.
+6. Pozycje bloków: losowa permutacja wszystkich bloków sekwencji (50 klatek x 36 x 44 = 79 200 bloków) wyznaczona z ziarna 2026.
 7. Pracujemy na składowej Y w natywnym formacie kodeka (YUV 4:2:0), bez konwersji do RGB. Dzięki temu jedynym źródłem błędów jest badany kanał.
 
 Przykład dla delta = 96: punkty obu siatek łącznie leżą co 48. Jeśli DC = 500, a chcemy zapisać bit 1, przesuwamy DC do 504 (5 * 96 + 24). Odczyt da 1, dopóki kompresja nie zmieni DC o więcej niż 24.
@@ -115,15 +115,15 @@ Dlaczego DC i delta = 96: na zbiorze deweloperskim DC miał najniższy BER po H.
 
 ### 2.2 Modyfikacja - redundancja czasowa
 
-- Każdy bit wiadomości powtarzamy **R razy**; R jest nieparzyste (1, 3, 5, 9 lub 15), żeby głosowanie nie kończyło się remisem. R = 1 to sama metoda bazowa.
-- Kopie trafiają w kolejne pozycje permutacji, czyli w losowe bloki losowych klatek. Nie wymuszamy, by każda kopia leżała w innej klatce: przy 50 klatkach i R = 3 dwie kopie tego samego bitu trafiają do jednej klatki dla 6% bitów, przy R = 9 dla 53%, a przy R = 15 dla 90% (średnio 13,1 różnych klatek na 15 kopii). Redundancja jest więc czasowo-przestrzenna: kopie są rozrzucone w czasie i w obrębie klatki.
-- Odczyt: odczytujemy R kopii i wybieramy wartość, która występuje częściej (**głosowanie większościowe**).
+- Każdy bit wiadomości powtarzamy R razy; R jest nieparzyste (1, 3, 5, 9 lub 15), żeby głosowanie nie kończyło się remisem. R = 1 to sama metoda bazowa.
+- Kopie trafiają w kolejne pozycje permutacji, a więc w losowe bloki losowych klatek. Nie wymuszamy, by każda kopia leżała w innej klatce: przy 50 klatkach i R = 3 dwie kopie tego samego bitu trafiają do jednej klatki dla 6% bitów, przy R = 9 dla 53%, a przy R = 15 dla 90% (średnio 13,1 różnych klatek na 15 kopii). Redundancja jest więc czasowo-przestrzenna: kopie są rozrzucone w czasie i w obrębie klatki.
+- Odczyt: odczytujemy R kopii i wybieramy wartość, która występuje częściej (głosowanie większościowe).
 - Jeżeli każda kopia jest odczytywana błędnie z prawdopodobieństwem p i błędy kopii są od siebie niezależne, to BER po głosowaniu jest równy prawdopodobieństwu, że błędnych jest więcej niż połowa kopii: `BER_R = P(Binom(R, p) > R/2)`. Tę przewidywaną wartość porównujemy z pomiarem.
 
 ### 2.3 Metody porównawcze
 
-- **Metoda pary DCT (w tabelach: para DCT):** bit zapisujemy w relacji dwóch współczynników DCT średniej częstotliwości, `a = U[2,3]` i `b = U[3,2]`, z marginesem alfa. Dla bitu 1 wymuszamy `a - b >= alfa`, dla bitu 0 `b - a >= alfa`. Odczyt daje 1, gdy `a - b >= 0`. Punkt pracy to alfa = 30, wartość ustalona z góry i niedostrajana (wynikająca z laboratoriów). Stosujemy do niej tę samą modyfikację R.
-- **LSB (podmiana najmłodszego bitu):** sekwencyjna podmiana najmłodszego bitu próbek jasności, `(x & 254) OR b`, ta sama liczba bitów. Metoda nie ma żadnej odporności na kompresję.
+- Metoda pary DCT (w tabelach: para DCT): bit zapisujemy w relacji dwóch współczynników DCT średniej częstotliwości, `a = U[2,3]` i `b = U[3,2]`, z marginesem alfa. Dla bitu 1 wymuszamy `a - b >= alfa`, dla bitu 0 `b - a >= alfa`. Odczyt daje 1, gdy `a - b >= 0`. Punkt pracy to alfa = 30, wartość ustalona z góry i niedostrajana (wynikająca z laboratoriów). Stosujemy do niej tę samą modyfikację R.
+- LSB (podmiana najmłodszego bitu): sekwencyjna podmiana najmłodszego bitu próbek jasności, `(x & 254) OR b`, ta sama liczba bitów. Metoda nie ma żadnej odporności na kompresję.
 
 ### 2.4 Ramka wiadomości
 
@@ -147,7 +147,7 @@ Każdy klip ma rozdzielczość CIF 352x288, 50 klatek i 25 klatek na sekundę (2
 
 **Zbiór deweloperski** (tylko do wyboru parametrów): 9 klipów po 25 klatek CIF w `data/dev` - gradienty numpy o innych ziarnach, szum Perlina, fraktal Mandelbrota w innych miejscach, plansza strefowa, trójkąt Sierpińskiego i "gra w życie" z innymi ziarnami. Żaden z nich nie występuje w eksperymencie głównym ani w zbiorach detektora. Porównanie skrótów wszystkich klatek znalazło jeden wyjątek: pierwsza klatka `dev_sierpinski1` jest identyczna z pierwszą klatką `sierpinski2` ze zbioru `shifted_test` detektora (ziarno generatora zmienia tylko ruch, obraz startowy jest wspólny). To 1 z 225 klatek deweloperskich, więc na wybór parametrów praktycznie nie wpływa.
 
-Kanał: kodowanie H.264 koderem libx264 (preset *medium*, domyślna struktura GOP) z parametrem **CRF 18, 23, 28 lub 33**, a następnie dekodowanie. Dodatkowo kanał "bez zmian" (zapis bezstratny FFV1) jako kontrola poprawności. CRF to **ustawienie kodera, a nie procent zachowanej informacji**: większa wartość oznacza silniejszą kompresję. Koder pracuje w jednym wątku, dzięki czemu każde uruchomienie daje identyczne wyniki co do bitu.
+Kanał: kodowanie H.264 koderem libx264 (preset *medium*, domyślna struktura GOP) z parametrem CRF 18, 23, 28 lub 33, a następnie dekodowanie. Dodatkowo kanał "bez zmian" (zapis bezstratny FFV1) jako kontrola poprawności. CRF to ustawienie kodera (nie procent zachowanej informacji): większa wartość oznacza silniejszą kompresję. Koder pracuje w jednym wątku, dzięki czemu każde uruchomienie daje identyczne wyniki co do bitu.
 
 **Prawdziwe nagrania do walidacji**: 4 standardowe sekwencje testowe z kamery z kolekcji Xiph [19] (akiyo, foreman, mobile, bus), pierwsze 50 klatek, CIF 352x288, YUV 4:2:0, zapis bezstratny FFV1 z 25 klatkami na sekundę. Skrypt `pobierz_nagrania.py` pobiera je i sprawdza skrót SHA-256 ich treści.
 
@@ -155,7 +155,7 @@ Kanał: kodowanie H.264 koderem libx264 (preset *medium*, domyślna struktura GO
 
 Zanim uruchomiliśmy pełny eksperyment:
 - sprawdziliśmy, że metoda bazowa działa,
-- wybraliśmy parametry (krok delta, współczynnik DCT, cechy detektora) na osobnym zbiorze deweloperskim, a nie na klipach, na których raportujemy wyniki,
+- wybraliśmy parametry (krok delta, współczynnik DCT, cechy detektora) na osobnym zbiorze deweloperskim, innym niż klipy, na których raportujemy wyniki,
 - zrobiliśmy pierwszy pomiar na jednym klipie i na jego podstawie nazwaliśmy główne ryzyko projektu.
 
 Kroki te odtwarzają skrypty `wybor_parametrow.py` i `weryfikacja_bazy.py`.
@@ -174,11 +174,11 @@ Przypadki brzegowe ramki sprawdza `python testy.py` w pełnym torze programu (ra
 ### 4.2 Wybór parametrów na zbiorze deweloperskim
 
 Parametry wybieraliśmy na 9 klipach deweloperskich (po 25 klatek CIF, katalog `data/dev`), które nie występują w żadnej ewaluacji: inne ziarna i ustawienia generatorów niż klipy z sekcji 3 i klipy detektora. Reguły wyboru zapisaliśmy przed obliczeniem:
-1. **Budżet jakości:** PSNR metody pary DCT przy alfa = 30 (wartość ustalona z góry na podstawie laboratoriów). Na zbiorze deweloperskim wynosi on **37,57 dB**.
-2. **Delta:** wartość z siatki {32, 48, 64, 96, 128}, której PSNR jest najbliższe budżetowi, żeby obie metody porównywać przy tej samej jakości obrazu.
-3. **Współczynnik DCT:** ten z najniższym BER po CRF 23 (R = 1, wybrana delta).
-4. **Cechy detektora:** wariant o najwyższym średnim AUC.
-5. **Delta równej widoczności**: delta QIM, której przyrost blokowości jest najbliższy parze DCT przy alfa = 30. Wynik: **delta = 64**. Służy tylko do porównania metod przy tej samej widoczności.
+1. Budżet jakości: PSNR metody pary DCT przy alfa = 30 (wartość ustalona z góry na podstawie laboratoriów). Na zbiorze deweloperskim wynosi on 37,57 dB.
+2. Delta: wartość z siatki {32, 48, 64, 96, 128}, której PSNR jest najbliższe budżetowi, żeby obie metody porównywać przy tej samej jakości obrazu.
+3. Współczynnik DCT: ten z najniższym BER po CRF 23 (R = 1, wybrana delta).
+4. Cechy detektora: wariant o najwyższym średnim AUC.
+5. Delta równej widoczności: delta QIM, której przyrost blokowości jest najbliższy parze DCT przy alfa = 30. Wynik: delta = 64. Służy tylko do porównania metod przy tej samej widoczności.
 
 | delta | PSNR [dB] (zbiór deweloperski) | różnica od budżetu 37,57 dB |
 |---|---|---|
@@ -195,7 +195,7 @@ Parametry wybieraliśmy na 9 klipach deweloperskich (po 25 klatek CIF, katalog `
 | (1,1) | 0,058 | 0,928 |
 | (2,1) | 0,067 | 0,922 |
 
-Wybór: **delta = 96 i współczynnik DC**. DC ma najniższy BER i jednocześnie najwyższe SSIM. Przeliczyliśmy ponadto alternatywę z parametrem delta=64.
+Wybór: delta = 96 i współczynnik DC. DC ma najniższy BER i jednocześnie najwyższe SSIM. Przeliczyliśmy ponadto alternatywę z parametrem delta=64.
 
 ### 4.3 Pierwszy pomiar
 
@@ -211,12 +211,12 @@ Co z tego wynikało dla dalszej pracy:
 - metoda bazowa działa (BER = 0 bez kompresji), a LSB ginie już przy CRF 18,
 - QIM-DC jest odporniejsza od metody pary DCT w każdym kanale, przy wyższym SSIM i nieco niższym PSNR,
 - przy CRF 23-28 BER metody bazowej wynosi od 0,02 do 0,14, więc jest co poprawiać redundancją,
-- **liczba zmienionych próbek nie mówi, jak bardzo obraz się zmienił.** LSB zmienia tylko połowę z 79 200 próbek (w pozostałych najmłodszy bit już ma właściwą wartość), każdą o 1. Zmiana jednego współczynnika DCT rozkłada się na wszystkie 64 piksele bloku, więc metody blokowe zmieniają większość próbek, ale o małe wartości.
+- liczba zmienionych próbek nie mówi, jak bardzo obraz się zmienił. LSB zmienia tylko połowę z 79 200 próbek (w pozostałych najmłodszy bit już ma właściwą wartość), każdą o 1. Zmiana jednego współczynnika DCT rozkłada się na wszystkie 64 piksele bloku, więc metody blokowe zmieniają większość próbek, ale o małe wartości.
 
 ### 4.4 Zidentyfikowane ryzyko
 
 > **Ryzyko:** przy CRF 33 pojedyncza kopia bitu ma BER 0,32 (QIM-DC) lub 0,49 (para DCT).
-> Głosowanie większościowe poprawia wynik tylko wtedy, gdy pojedyncza kopia jest lepsza  zgadywanie (p mniejsze niż 0,5), i działa tym wolniej, im p jest bliższe 0,5. Redundancja może więc mieć granicę stosowalności i przy silnej kompresji dawać niewiele albo nic.
+> Głosowanie większościowe poprawia wynik tylko wtedy, gdy pojedyncza kopia jest lepsza niż zgadywanie (p mniejsze niż 0,5), i działa tym wolniej, im p jest bliższe 0,5. Redundancja może więc mieć granicę stosowalności i przy silnej kompresji dawać niewiele albo nic.
 
 Aby to sprawdzić, pełny eksperyment obejmuje CRF 33 dla wszystkich wartości R oraz przegląd siły osadzania. Drugie ryzyko - że wynik z jednego klipu się nie uogólnia - sprawdzamy na 4 klipach o różnej treści i 3 ziarnach.
 
@@ -245,22 +245,22 @@ Każdy wariant DCT wypełnia wszystkie 79 200 bloków. Dlatego przy stałej sile
 
 ### 5.1 Rzetelność eksperymentu
 
-**Rozdzielenie wyboru parametrów od ewaluacji.** Delta, współczynnik DCT i cechy detektora wybieramy na 9 klipach deweloperskich według reguł zapisanych przed obliczeniem. Alfa = 30 jest ustalone z góry i nie jest dostrajane. Wszystkie skrypty biorą parametry z jednego pliku `stegvid/parametry.py`.
-**Metoda bazowa i jedna zmiana**: porównujemy R = 1 z R większym od 1, przy tej samej sile osadzania.
-**Te same dane i kanały dla każdej metody:** te same 4 klipy, ziarna, wiadomości i ustawienia kodera.
-**Surowe liczby, nie tylko odsetki:** liczby błędnych bitów, liczby prób ramki oraz TP, TN, FP, FN detektora.
-**Powtarzalność:** stałe ziarna, koder H.264 w jednym wątku, zapis bezstratny. 
+- Delta, współczynnik DCT i cechy detektora wybieramy na 9 klipach deweloperskich według reguł zapisanych przed obliczeniem, oddzielnie od danych ewaluacji. Alfa = 30 jest ustalone z góry i nie jest dostrajane. Wszystkie skrypty biorą parametry z jednego pliku `stegvid/parametry.py`.
+- Porównujemy metodę bazową (R = 1) z R większym od 1 przy tej samej sile osadzania, więc zmienia się tylko jeden parametr.
+- Każda metoda dostaje te same 4 klipy, ziarna, wiadomości i ustawienia kodera.
+- Oprócz odsetków podajemy surowe liczby: błędne bity, liczby prób ramki oraz TP, TN, FP, FN detektora.
+- Wyniki są powtarzalne: stałe ziarna, koder H.264 w jednym wątku, zapis bezstratny.
 
 Co zauważyliśmy w trakcie:
-**Niedeterministyczny generator klipu.** Generator `gradients` z ffmpeg dawał przy każdym uruchomieniu inny klip "gladki", więc powtórzony eksperyment różnił się od poprzedniego. Wykryliśmy to, porównując dwa przebiegi, i zastąpiliśmy go deterministycznym gradientem liczonym w numpy.
-**Widoczność oceniana tylko przez PSNR i SSIM.** Punkt pracy delta = 96 wybraliśmy przy równym PSNR z parą DCT, a SSIM wskazywał, że QIM-DC zniekształca obraz mniej. Wideo porównawcze pokazało jednak widoczną siatkę bloków na gładkich obszarach. Dodaliśmy miarę blokowości i drugi punkt pracy o równej blokowości (delta = 64). Dotychczasowe wyniki się nie zmieniły - doszły nowe pomiary.
+- Generator `gradients` z ffmpeg dawał przy każdym uruchomieniu inny klip "gladki", więc powtórzony eksperyment różnił się od poprzedniego. Wykryliśmy to, porównując dwa przebiegi, i zastąpiliśmy generator deterministycznym gradientem liczonym w numpy.
+- Na początku widoczność ocenialiśmy tylko przez PSNR i SSIM. Punkt pracy delta = 96 wybraliśmy przy równym PSNR z parą DCT, a SSIM wskazywał, że QIM-DC zniekształca obraz mniej. Wideo porównawcze pokazało jednak widoczną siatkę bloków na gładkich obszarach, więc dodaliśmy miarę blokowości i drugi punkt pracy o równej blokowości (delta = 64). Dotychczasowe wyniki się nie zmieniły, doszły tylko nowe pomiary.
 
-**Co nadal może zniekształcać wyniki:**
-- **Mało nośników.** 4 klipy ewaluacji i 4 krótkie nagrania walidacyjne; różnice między klipami są duże, a 3 ziarna w obrębie klipu nie są niezależnymi powtórzeniami treści. Odchylenie standardowe opisuje rozrzut między przebiegami; nie liczymy przedziałów ufności ani testów istotności.
-- **Równa jakość tylko w przybliżeniu.** Budżet PSNR ustaliliśmy na zbiorze deweloperskim. Na klipach ewaluacji para DCT przy alfa = 30 ma PSNR 39,0 dB, a QIM-DC przy delta = 96 - 37,4 dB. Dlatego porównujemy całe krzywe BER (PSNR), a nie jeden punkt. PSNR słabo karze blokowość, więc porównanie przy równej blokowości daje mniejszą przewagę QIM-DC.
-- **Klatki nie są niezależnymi próbami detektora**.
-- **W eksperymencie z ramką długość wiadomości i R zmieniają się razem** (R dobierane automatycznie), więc nie da się oddzielić wpływu długości od wpływu R.
-- **LSB osadza bity sekwencyjnie** (pierwsze próbki pierwszej klatki), a metody DCT w losowych blokach. Nie zmienia to wniosku, że LSB nie przeżywa H.264 (BER ok. 0,5), ale rozmieszczenie zmian jest inne.
+Co nadal może zniekształcać wyniki:
+- Mało nośników. 4 klipy ewaluacji i 4 krótkie nagrania walidacyjne; różnice między klipami są duże, a 3 ziarna w obrębie klipu nie są niezależnymi powtórzeniami treści. Odchylenie standardowe opisuje rozrzut między przebiegami; nie liczymy przedziałów ufności ani testów istotności.
+- Równa jakość tylko w przybliżeniu. Budżet PSNR ustaliliśmy na zbiorze deweloperskim. Na klipach ewaluacji para DCT przy alfa = 30 ma PSNR 39,0 dB, a QIM-DC przy delta = 96 - 37,4 dB. Dlatego porównujemy całe krzywe BER (PSNR) zamiast jednego punktu. PSNR słabo karze blokowość, więc porównanie przy równej blokowości daje mniejszą przewagę QIM-DC.
+- Klatki nie są niezależnymi próbami detektora.
+- W eksperymencie z ramką długość wiadomości i R zmieniają się razem (R dobierane automatycznie), więc nie da się oddzielić wpływu długości od wpływu R.
+- LSB osadza bity sekwencyjnie (pierwsze próbki pierwszej klatki), a metody DCT w losowych blokach. Nie zmienia to wniosku, że LSB nie przeżywa H.264 (BER ok. 0,5), ale rozmieszczenie zmian jest inne.
 
 ## 6. Wyniki
 
@@ -293,13 +293,13 @@ Obserwacje:
 3. Można obserwować BER w wyniku kanału stratnego oraz wpływ parametrów.
 4. BER zależy jednak silnie od treści klipu, dlatego używamy 4 klipów i 3 ziaren.
 
-Dodatkowo: **LSB** przeżywa tylko kanał bez zmian (BER ok. 0,5 po każdym CRF), tak jak przy kompresji JPEG obrazów.
+Dodatkowo: LSB przeżywa tylko kanał bez zmian (BER ok. 0,5 po każdym CRF), tak jak przy kompresji JPEG obrazów.
 
 ### 6.2 Porównanie metod przy tej samej jakości obrazu
 
 ![porównanie](figures/porownanie_metod.png)
 
-W całym zbadanym zakresie PSNR (ok. 35-46 dB) i w każdym kanale krzywa QIM-DC leży **poniżej** krzywej pary DCT, czyli QIM-DC ma mniejszy BER przy tym samym PSNR. Przykłady, w których QIM-DC ma **wyższe** PSNR od pary, a mimo to niższy BER:
+W całym zbadanym zakresie PSNR (ok. 35-46 dB) i w każdym kanale krzywa QIM-DC leży poniżej krzywej pary DCT: QIM-DC ma mniejszy BER przy tym samym PSNR. Przykłady, w których QIM-DC ma wyższe PSNR od pary, a mimo to niższy BER:
 
 | kanał | QIM-DC | para DCT |
 |---|---|---|
@@ -307,7 +307,7 @@ W całym zbadanym zakresie PSNR (ok. 35-46 dB) i w każdym kanale krzywa QIM-DC 
 | CRF 28 | delta = 128: BER 0,037 przy 34,9 dB, SSIM 0,91 | alfa = 60: BER 0,049 przy 33,5 dB, SSIM 0,72 |
 | CRF 33 | delta = 64: BER 0,32 przy 40,5 dB | alfa = 30: BER 0,48 przy 39,0 dB |
 
-SSIM też wskazuje na QIM-DC: para DCT zmienia współczynniki średnich częstotliwości, które dodają do bloku drobny wzór szachownicy, a QIM-DC zmienia tylko jasność bloku. **Ani PSNR, ani SSIM nie oddają jednak widoczności blokowości**, którą tworzy QIM-DC na gładkich obszarach. Przy równej blokowości przewaga QIM-DC przy CRF 23 prawie znika.
+SSIM też wskazuje na QIM-DC: para DCT zmienia współczynniki średnich częstotliwości, które dodają do bloku drobny wzór szachownicy, a QIM-DC zmienia tylko jasność bloku. Ani PSNR, ani SSIM nie oddają jednak widoczności blokowości, którą tworzy QIM-DC na gładkich obszarach. Przy równej blokowości przewaga QIM-DC przy CRF 23 prawie znika.
 
 ### 6.3 Modyfikacja: redundancja czasowa
 
@@ -341,15 +341,15 @@ SSIM też wskazuje na QIM-DC: para DCT zmienia współczynniki średnich często
 
 Mianownik maleje z R, bo przy większym R ta sama liczba bloków niesie mniej bitów wiadomości.
 
-- **CRF 18-28: redundancja wyraźnie obniża BER w obu metodach**, bez zmiany PSNR i SSIM. Dla QIM-DC:
+- CRF 18-28: redundancja wyraźnie obniża BER w obu metodach, bez zmiany PSNR i SSIM. Dla QIM-DC:
   - CRF 18: z 0,0003 do 0 (od R = 3);
   - CRF 23: z 0,012 do 0,0007 przy R = 3 i do 0 od R = 9;
   - CRF 28: z 0,075 do 0,0001 przy R = 15 (z 71 166 błędnych bitów na 950 400 do 7 na 63 360).
 
-- **CRF 33 - ryzyko, w którym metoda zawodzi:**
-  - **para DCT: ryzyko potwierdziło się w pełni.** Pojedyncza kopia ma p ok. 0,48, a nawet 15 kopii daje BER 0,46 (28 866 błędnych bitów na 63 360).
-  - **QIM-DC: ryzyko potwierdziło się częściowo.** Kopia ma p ok. 0,23, więc głosowanie pomaga (BER z 0,23 do 0,020 przy R = 15), ale działa wolno i nie usuwa błędów. Na najtrudniejszym klipie ("tekstura", p ok. 0,32) przy R = 15 zostaje BER 0,065.
-  - **Wyjaśnienie:** przy CRF 33 koder kwantuje DC tak mocno, że zmiana DC często przekracza delta/4 = 24, a dla pary DCT zaokrągla współczynniki średnich częstotliwości prawie do zera, przez co znak różnicy a - b jest przypadkowy. Głosowanie nie odtworzy informacji, której w pojedynczych kopiach prawie nie ma.
+- CRF 33 - ryzyko, w którym metoda zawodzi:
+  - para DCT: ryzyko potwierdziło się w pełni. Pojedyncza kopia ma p ok. 0,48, a nawet 15 kopii daje BER 0,46 (28 866 błędnych bitów na 63 360).
+  - QIM-DC: ryzyko potwierdziło się częściowo. Kopia ma p ok. 0,23, więc głosowanie pomaga (BER z 0,23 do 0,020 przy R = 15), ale działa wolno i nie usuwa błędów. Na najtrudniejszym klipie ("tekstura", p ok. 0,32) przy R = 15 zostaje BER 0,065.
+  - Wyjaśnienie: przy CRF 33 koder kwantuje DC tak mocno, że zmiana DC często przekracza delta/4 = 24, a dla pary DCT zaokrągla współczynniki średnich częstotliwości prawie do zera, przez co znak różnicy a - b jest przypadkowy. Głosowanie nie odtworzy informacji, której w pojedynczych kopiach prawie nie ma.
 
 ### 6.4 Czy błędy kopii są niezależne?
 
@@ -367,7 +367,7 @@ Mianownik maleje z R, bo przy większym R ta sama liczba bloków niesie mniej bi
 | CRF 33 | 15 | 0,2322 | 0,02036 | 0,02072 | 1,0 |
 
 Model niezależnych błędów przewiduje wynik z dokładnością do kilku procent, gdy błędów jest dużo.
-Przy bardzo małym BER (np. CRF 23, R = 5: 15 błędnych bitów w sumie) stosunek pomiaru do modelu waha się bardziej, bo pomiar opiera się na kilkunastu błędach. Losowe rozmieszczenie kopii w wielu klatkach i miejscach rozbija zależności między błędami. Znając surowy BER kanału, można więc **z góry dobrać R** do wymaganego BER.
+Przy bardzo małym BER (np. CRF 23, R = 5: 15 błędnych bitów w sumie) stosunek pomiaru do modelu waha się bardziej, bo pomiar opiera się na kilkunastu błędach. Losowe rozmieszczenie kopii w wielu klatkach i miejscach rozbija zależności między błędami. Znając surowy BER kanału, można więc z góry dobrać R do wymaganego BER.
 
 Uwaga metodologiczna: gdyby model liczyć z p uśrednionego po wszystkich klipach, zaniżałby przewidywanie. Wartość p mocno różni się między klipami, a funkcja `BER_R(p)` jest nieliniowa.
 
@@ -377,12 +377,12 @@ Uwaga metodologiczna: gdyby model liczyć z p uśrednionego po wszystkich klipac
 
 | kanał | redundancja (delta = 96) | silniejsze osadzanie (R = 1) |
 |---|---|---|
-| CRF 23 | R = 3: BER 0,0007, PSNR 37,4 dB, **pojemność mniejsza o 67%** | delta = 128: BER 0,0025, **PSNR 34,9 dB (o 2,4 dB mniej)**, SSIM 0,91 |
-| CRF 28 | R = 3: BER 0,021, PSNR 37,4 dB, **pojemność mniejsza o 67%** | delta = 128: BER 0,037, **PSNR 34,9 dB (o 2,4 dB mniej)**, SSIM 0,91 |
+| CRF 23 | R = 3: BER 0,0007, PSNR 37,4 dB, pojemność mniejsza o 67% | delta = 128: BER 0,0025, PSNR 34,9 dB (o 2,4 dB mniej), SSIM 0,91 |
+| CRF 28 | R = 3: BER 0,021, PSNR 37,4 dB, pojemność mniejsza o 67% | delta = 128: BER 0,037, PSNR 34,9 dB (o 2,4 dB mniej), SSIM 0,91 |
 
 W punkcie pracy delta = 96 redundancja R = 3 daje niższy BER niż zwiększenie delta do 128 i nie pogarsza obrazu. Płacimy za to pojemnością. Redundancja jest więc właściwym wyborem, gdy wiadomość jest krótka w porównaniu z nośnikiem: wolną pojemność przeznaczamy wtedy na kopie. Zwiększanie delty ma sens, gdy potrzebna jest duża pojemność, a można zaakceptować gorszą jakość obrazu.
 
-**Przy CRF 33 potrzebne jest połączenie obu parametrów.** Przy delta = 96 nawet R = 15 zostawia BER 0,020. Przy delta = 128 surowy BER kopii spada do 0,16; model z sekcji 6.4 przewiduje wtedy BER ok. 0,013 dla R = 9 i ok. 0,0035 dla R = 15. Pomiar w sekcji 6.13 potwierdził tę prognozę: 0,014 dla R = 9 i 0,0039 dla R = 15.
+Przy CRF 33 potrzebne jest połączenie obu parametrów. Przy delta = 96 nawet R = 15 zostawia BER 0,020. Przy delta = 128 surowy BER kopii spada do 0,16; model z sekcji 6.4 przewiduje wtedy BER ok. 0,013 dla R = 9 i ok. 0,0035 dla R = 15. Pomiar w sekcji 6.13 potwierdził tę prognozę: 0,014 dla R = 9 i 0,0039 dla R = 15.
 
 ### 6.6 Zależność od treści
 
@@ -397,17 +397,17 @@ W punkcie pracy delta = 96 redundancja R = 3 daje niższy BER niż zwiększenie 
 | tekstura | 0,019 / 0,138 / 0,316 | 0,00006 / 0,020 / 0,183 | 0 / 0,0004 / 0,065 |
 | chmury | 0,0004 / 0,024 / 0,189 | 0 / 0,00008 / 0,052 | 0 / 0 / 0,0029 |
 
-- **Treść zmienia BER kilkudziesięciokrotnie.** Przy CRF 23 klipy z ostrymi krawędziami i drobnymi szczegółami (grafika 0,026, tekstura 0,019) mają BER ok. 20-65 razy wyższy niż klipy gładkie (gladki 0,0009, chmury 0,0004). Przy CRF 28 i 33 najtrudniejsza jest tekstura (drobne szczegóły i ciągłe przybliżanie).
-- **Przyczyna:** przy dużej ilości szczegółów i ruchu koder zużywa bity na ich opis, a drobne zmiany jasności bloków giną przy przewidywaniu bloków z poprzednich klatek.
-- **Przypadek, w którym metoda zawodzi:** tekstura przy CRF 33 - nawet R = 15 zostawia BER 0,065, podczas gdy na klipach gładkich spada do ok. 0,003.
+- Treść zmienia BER kilkudziesięciokrotnie. Przy CRF 23 klipy z ostrymi krawędziami i drobnymi szczegółami (grafika 0,026, tekstura 0,019) mają BER ok. 20-65 razy wyższy niż klipy gładkie (gladki 0,0009, chmury 0,0004). Przy CRF 28 i 33 najtrudniejsza jest tekstura (drobne szczegóły i ciągłe przybliżanie).
+- Przyczyna: przy dużej ilości szczegółów i ruchu koder zużywa bity na ich opis, a drobne zmiany jasności bloków giną przy przewidywaniu bloków z poprzednich klatek.
+- Przypadek, w którym metoda zawodzi: tekstura przy CRF 33 - nawet R = 15 zostawia BER 0,065, podczas gdy na klipach gładkich spada do ok. 0,003.
 - Jeden nośnik nie jest więc dowodem skuteczności metody. Pierwszy pomiar wykonaliśmy na trudnym klipie; średnia z 4 klipów jest lepsza: przy CRF 23 BER wynosi 0,012 zamiast 0,020.
 
 ### 6.7 Widoczność i ślad w strumieniu
 
 ![klatki](figures/klatki.png)
 
-- **Widoczność.** QIM-DC przy delta = 96 ma PSNR ok. 37,4 dB i SSIM ok. 0,95. Zmiana jasności całych bloków daje jednak na gładkim tle widoczną blokowość (widać ją w powiększeniu). Para DCT przy alfa = 30 dodaje do każdego bloku drobny wzór szachownicy (SSIM ok. 0,90). PSNR nie oddaje charakteru żadnego z tych zniekształceń, bo mierzy tylko średni błąd pikseli, a SSIM zaniża widoczność blokowości. Miara blokowości: przyrost 3,30 dla QIM-DC wobec 2,02 dla pary DCT.
-- **Rozmiar pliku.** Przy tym samym CRF plik z ukrytą wiadomością jest większy niż plik bez niej.
+- Widoczność. QIM-DC przy delta = 96 ma PSNR ok. 37,4 dB i SSIM ok. 0,95. Zmiana jasności całych bloków daje jednak na gładkim tle widoczną blokowość (widać ją w powiększeniu). Para DCT przy alfa = 30 dodaje do każdego bloku drobny wzór szachownicy (SSIM ok. 0,90). PSNR nie oddaje charakteru żadnego z tych zniekształceń, bo mierzy tylko średni błąd pikseli, a SSIM zaniża widoczność blokowości. Miara blokowości: przyrost 3,30 dla QIM-DC wobec 2,02 dla pary DCT.
+- Rozmiar pliku. Przy tym samym CRF plik z ukrytą wiadomością jest większy niż plik bez niej.
   Dla QIM-DC (delta = 96, CRF 23) wzrost wynosi:
   - gladki: 193%;
   - chmury: 60%;
@@ -418,7 +418,7 @@ W punkcie pracy delta = 96 redundancja R = 3 daje niższy BER niż zwiększenie 
 
 ### 6.8 Pojemność
 
-Rachunek pojemności surowej to liczba dostępnych miejsc pomnożona przez liczbę bitów na miejsce: `B_raw = W * H * c * k`, gdzie W i H to wymiary obrazu, c liczba składowych, a k liczba bitów na próbkę. To rachunek miejsc, a nie bezpieczna pojemność.
+Rachunek pojemności surowej to liczba dostępnych miejsc pomnożona przez liczbę bitów na miejsce: `B_raw = W * H * c * k`, gdzie W i H to wymiary obrazu, c liczba składowych, a k liczba bitów na próbkę. Rachunek ten liczy tylko miejsca i nie uwzględnia odporności ani bezpieczeństwa.
 
 **Pojemność surowa** klipu 352x288, 50 klatek (2 s przy 25 klatkach na sekundę):
 
@@ -430,7 +430,7 @@ Rachunek pojemności surowej to liczba dostępnych miejsc pomnożona przez liczb
 
 LSB ma 64 razy większą pojemność surową niż metody blokowe, ale po kompresji H.264 nie przenosi żadnej informacji (BER ok. 0,5). Pojemność surowa bez odporności na kanał jest bezużyteczna.
 
-**Pojemność netto z redundancją R.** Narzut ramki z programu to nagłówek (64 bity zapisane z R = 51, czyli 3264 bloki) oraz tag HMAC (32 bajty):
+**Pojemność netto z redundancją R.** Narzut ramki z programu to nagłówek (64 bity w 51 kopiach, 3264 bloki) oraz tag HMAC (32 bajty):
 
 | R | bity wiadomości na klip | [bajty] | bitów na klatkę | bit/s | maks. ładunek ramki [bajty] |
 |---|---|---|---|---|---|
@@ -440,9 +440,9 @@ LSB ma 64 razy większą pojemność surową niż metody blokowe, ale po kompres
 | 9 | 8 800 | 1 100 | 176 | 4 400 | 1 022 |
 | 15 | 5 280 | 660 | 106 | 2 640 | 600 |
 
-Dla porównania: wiadomość z demonstracji (58 bajtów) mieści się w nośniku z R = 105, czyli z ogromnym zapasem kopii.
+Dla porównania: wiadomość z demonstracji (58 bajtów) mieści się w nośniku z R = 105, z ogromnym zapasem kopii.
 
-**Pojemność użyteczna** to największa zmierzona pojemność netto, przy której średni BER nie przekracza 0,001 (najmniejsze R spełniające ten warunek). Porównujemy ją z **granicą Shannona** dla kanału binarnego symetrycznego: `1584 * (1 - h(p))` bitów na klatkę, gdzie p to surowy BER pojedynczej kopii, a `h(p) = -p log2 p - (1 - p) log2 (1 - p)` to entropia binarna. Ta granica mówi, ile bitów na klatkę mógłby przenieść **najlepszy możliwy** kod korekcyjny w tym kanale.
+**Pojemność użyteczna** to największa zmierzona pojemność netto, przy której średni BER nie przekracza 0,001 (najmniejsze R spełniające ten warunek). Porównujemy ją z granicą Shannona dla kanału binarnego symetrycznego: `1584 * (1 - h(p))` bitów na klatkę, gdzie p to surowy BER pojedynczej kopii, a `h(p) = -p log2 p - (1 - p) log2 (1 - p)` to entropia binarna. Ta granica mówi, ile bitów na klatkę mógłby przenieść najlepszy możliwy kod korekcyjny w tym kanale.
 Model ma sens, bo błędy kopii okazały się niezależne. Liczymy go dla średniego p, więc jest przybliżony.
 
 ![pojemność](figures/pojemnosc.png)
@@ -457,15 +457,15 @@ Model ma sens, bo błędy kopii okazały się niezależne. Liczymy go dla średn
 Metoda pary DCT ma pojemność użyteczną 528 bitów na klatkę przy CRF 18 (R = 3) i 176 przy CRF 23 (R = 9), przy CRF 28 nie osiąga BER 0,001 wśród R do 15, a przy CRF 33 jej granica Shannona spada praktycznie do zera (p ok. 0,48).
 
 Wnioski o pojemności:
-- **Kod powtórzeniowy wykorzystuje tylko 11-37% możliwości kanału** tam, gdzie korekcja jest potrzebna (CRF 23: 528 z 1440 bitów na klatkę; CRF 28: 106 z 976). Lepszy kod korekcyjny (kodowanie korekcyjne naprawia część błędów kosztem pojemności), np. BCH albo kod splotowy, mógłby przenieść kilka razy więcej danych przy tym samym BER.
-- **Przy CRF 33 nawet idealny kod przeniósłby tylko ok. 342 bity na klatkę**, czyli ok. 22% B_raw. Silna kompresja ogranicza pojemność niezależnie od zastosowanego kodu.
+- Kod powtórzeniowy wykorzystuje tylko 11-37% możliwości kanału tam, gdzie korekcja jest potrzebna (CRF 23: 528 z 1440 bitów na klatkę; CRF 28: 106 z 976). Lepszy kod korekcyjny (kodowanie korekcyjne naprawia część błędów kosztem pojemności), np. BCH albo kod splotowy, mógłby przenieść kilka razy więcej danych przy tym samym BER.
+- Przy CRF 33 nawet idealny kod przeniósłby tylko ok. 342 bity na klatkę (ok. 22% B_raw). Silna kompresja ogranicza pojemność niezależnie od zastosowanego kodu.
 
 ### 6.9 Warstwa kryptograficzna: ramka z HMAC
 
 Projekt nie szyfruje wiadomości, tylko ją uwierzytelnia (HMAC-SHA256). Mierzymy więc to, co ta warstwa ma zapewnić:
-- **skuteczność odczytu ramki:** odsetek wiadomości odczytanych bez błędu i z poprawnym HMACm
-- **wykrywanie uszkodzeń:** czy HMAC odrzuca każdą ramkę, w której po głosowaniu zostały błędne bity. Niewykryty błąd oznaczałby, że program przyjął zmienioną treść jako poprawną,
-- **fałszywa akceptacja:** odsetek ramek przyjętych przy złym kluczu HMAC.
+- skuteczność odczytu ramki: odsetek wiadomości odczytanych bez błędu i z poprawnym HMAC,
+- wykrywanie uszkodzeń: czy HMAC odrzuca każdą ramkę, w której po głosowaniu zostały błędne bity. Niewykryty błąd oznaczałby, że program przyjął zmienioną treść jako poprawną,
+- fałszywa akceptacja: odsetek ramek przyjętych przy złym kluczu HMAC.
 
 Metoda QIM-DC (delta = 96). R jest dobierane automatycznie tak, by ramka wypełniła nośnik, więc krótsza wiadomość dostaje więcej kopii. Na każdą komórkę tabeli przypada 12 prób (4 klipy x 3 ziarna).
 
@@ -482,14 +482,14 @@ Metryki integralności ze wszystkich 240 prób:
 
 | metryka | wynik |
 |---|---|
-| niewykryte błędy (ramka z błędami przyjęta jako poprawna) | **0 z 240** prób |
-| wykrywanie uszkodzeń (ramki z błędami odrzucone przez HMAC) | **100%** (wszystkie 67 ramek z błędami w treści) |
-| fałszywa akceptacja przy złym kluczu | **0 z 240** |
+| niewykryte błędy (ramka z błędami przyjęta jako poprawna) | 0 z 240 prób |
+| wykrywanie uszkodzeń (ramki z błędami odrzucone przez HMAC) | 100% (wszystkie 67 ramek z błędami w treści) |
+| fałszywa akceptacja przy złym kluczu | 0 z 240 |
 
 Wnioski:
-- **HMAC działa zgodnie z założeniem:** żadna uszkodzona ani podrobiona ramka nie została przyjęta. Odbiorca nigdy nie dostaje błędnej treści jako poprawnej - dostaje albo poprawną wiadomość, albo komunikat o błędzie. Zero niewykrytych błędów jest tu oczekiwane z definicji, a nie odkryciem eksperymentu: przypadkowa zgodność 256-bitowego tagu ma prawdopodobieństwo rzędu 2^-256. Pomiar potwierdza więc poprawność implementacji (tag liczony z całej ramki, porównanie przed zwróceniem treści), a nie siłę HMAC.
-- **Bez redundancji ramka nie przeżywa kompresji tam, gdzie pojawia się choć jeden błąd.** Przy R = 1 (4096 B) i CRF 18 połowa ramek została odrzucona (klipy grafika i tekstura), choć BER ramki był bardzo mały (od 0,00045 do 0,0049). Wystarczy jeden błędny bit, żeby tag HMAC się nie zgadzał - nawet mały BER niszczy ramkę.
-- **Krótka wiadomość z dużym R przeżywa CRF 28 bez strat** (64 B i 256 B: 12/12), a 64 B także CRF 33 w 11 z 12 prób. Zły nagłówek pojawił się tylko 2 razy (CRF 33): nagłówek z 51 kopiami jest chroniony lepiej niż reszta ramki z R = 7 lub R = 1.
+- HMAC działa zgodnie z założeniem: żadna uszkodzona ani podrobiona ramka nie została przyjęta. Odbiorca nigdy nie dostaje błędnej treści jako poprawnej - dostaje albo poprawną wiadomość, albo komunikat o błędzie. Zero niewykrytych błędów wynika tu z definicji i nie jest odkryciem eksperymentu: przypadkowa zgodność 256-bitowego tagu ma prawdopodobieństwo rzędu 2^-256. Pomiar potwierdza więc poprawność implementacji (tag liczony z całej ramki, porównanie przed zwróceniem treści); siły samego HMAC nie mierzy.
+- Bez redundancji ramka nie przeżywa kompresji tam, gdzie pojawia się choć jeden błąd. Przy R = 1 (4096 B) i CRF 18 połowa ramek została odrzucona (klipy grafika i tekstura), choć BER ramki był bardzo mały (od 0,00045 do 0,0049). Wystarczy jeden błędny bit, żeby tag HMAC się nie zgadzał - nawet mały BER niszczy ramkę.
+- Krótka wiadomość z dużym R przeżywa CRF 28 bez strat (64 B i 256 B: 12/12), a 64 B także CRF 33 w 11 z 12 prób. Zły nagłówek pojawił się tylko 2 razy (CRF 33): nagłówek z 51 kopiami jest chroniony lepiej niż reszta ramki z R = 7 lub R = 1.
 
 ### 6.10 Wykrywalność: prosty detektor z progiem z osobnego zbioru kalibracyjnego
 
@@ -502,27 +502,27 @@ Pytanie brzmi: czy prosty detektor reaguje na ślad osadzania, czy na właściwo
 Detektor nie czyta wiadomości. Liczy wynik (score) z cechy statystycznej i porównuje go z progiem: score większy lub równy progowi oznacza decyzję "stego".
 
 **Detektory (proste cechy).** Obserwator zna algorytm i jego parametry, ale nie zna ziarna ani klucza:
-- **LSB:** `pair_balance_score` (równowaga par histogramu, idea ataku par wartości z [13]), `score = 1 - suma |h[2i] - h[2i+1]| / N`, liczony na wszystkich próbkach jasności klatki. LSB replacement wyrównuje liczności w parach wartości (2i, 2i+1), więc score rośnie.
-- **QIM-DC:** osadzanie ustawia DC bloków w punktach `k * delta + delta/4` lub `k * delta - delta/4`, czyli zawsze w tej samej fazie względem okresu delta/2. Score to średnia z `cos(2 * pi * (DC - delta/4) / (delta/2))` po blokach klatki: blisko 1 dla stego, około 0 dla typowego nośnika (wariant "ze znakiem", wybrany na zbiorze deweloperskim: średnie AUC 0,991 wobec 0,969 dla wariantu "bez znaku", który mierzy tylko skupienie fazy, bez jej kierunku).
-- **para DCT:** osadzanie ustawia w wielu blokach `|a - b|` dokładnie na marginesie alfa. Score to odsetek bloków, w których `|a - b|` różni się od alfa o mniej niż 3,0 (tolerancja wybrana na zbiorze deweloperskim spośród 0,5 / 1,0 / 1,5 / 3,0).
+- LSB: `pair_balance_score` (równowaga par histogramu, idea ataku par wartości z [13]), `score = 1 - suma |h[2i] - h[2i+1]| / N`, liczony na wszystkich próbkach jasności klatki. LSB replacement wyrównuje liczności w parach wartości (2i, 2i+1), więc score rośnie.
+- QIM-DC: osadzanie ustawia DC bloków w punktach `k * delta + delta/4` lub `k * delta - delta/4`, więc zawsze w tej samej fazie względem okresu delta/2. Score to średnia z `cos(2 * pi * (DC - delta/4) / (delta/2))` po blokach klatki: blisko 1 dla stego, około 0 dla typowego nośnika (wariant "ze znakiem", wybrany na zbiorze deweloperskim: średnie AUC 0,991 wobec 0,969 dla wariantu "bez znaku", który mierzy tylko skupienie fazy, bez jej kierunku).
+- para DCT: osadzanie ustawia w wielu blokach `|a - b|` dokładnie na marginesie alfa. Score to odsetek bloków, w których `|a - b|` różni się od alfa o mniej niż 3,0 (tolerancja wybrana na zbiorze deweloperskim spośród 0,5 / 1,0 / 1,5 / 3,0).
 
 **Dane i podział.** 24 klipy (po 25 klatek CIF) z 7 rodzin generatorów:
-- **rodzina A** (gradienty, szum Perlina, plansze strefowe, obrazy testowe): co drugi klip trafia do zbioru `calibration`, pozostałe do `same_test` - po 7 klipów, czyli po 175 klatek;
-- **rodzina B** (fraktale Mandelbrota i Sierpińskiego, "gra w życie"): zbiór `shifted_test`, czyli zmiana źródła danych - 10 klipów, 250 klatek;
+- rodzina A (gradienty, szum Perlina, plansze strefowe, obrazy testowe): co drugi klip trafia do zbioru `calibration`, pozostałe do `same_test` - po 7 klipów (175 klatek);
+- rodzina B (fraktale Mandelbrota i Sierpińskiego, "gra w życie"): zbiór `shifted_test` (zmiana źródła danych), 10 klipów, 250 klatek;
 - wszystkie warianty jednego klipu (cover i każde stego) zostają w jednym zbiorze, więc nie ma wycieku danych. Skrypt sprawdza to automatycznie, zarówno po nazwie klipu, jak i po skrócie (hash) jego treści, i przerywa pracę, jeśli ta sama treść trafi do dwóch zbiorów;
 - cover i stego przechodzą przez ten sam kanał (ten sam koder i CRF), więc klasy nie różnią się ścieżką przetwarzania;
-- dwa klipy detektora nie są nowe: `mandelbrot1` (`shifted_test`) to pierwsze 25 klatek klipu "tekstura", a `testsrc12` (`calibration`) to pierwsze 25 klatek klipu "grafika" z eksperymentu głównego. Nie jest to wyciek, bo ani na klipach eksperymentu głównego, ani na zbiorach detektora niczego nie dobieramy, ale nowych klipów jest 22, a nie 24;
-- `shifted_test` oznacza zmianę źródła **względem progu**, który pochodzi tylko z rodziny A. Cechy detektora (wariant "ze znakiem" i tolerancja 3,0) wybraliśmy jednak na zbiorze deweloperskim, który zawiera generatory z rodziny B (Mandelbrot, Sierpiński, "gra w życie"). Względem wyboru cechy `shifted_test` nie jest więc całkiem nowym źródłem.
+- dwa klipy detektora nie są nowe: `mandelbrot1` (`shifted_test`) to pierwsze 25 klatek klipu "tekstura", a `testsrc12` (`calibration`) to pierwsze 25 klatek klipu "grafika" z eksperymentu głównego. Nie jest to wyciek, bo ani na klipach eksperymentu głównego, ani na zbiorach detektora niczego nie dobieramy, ale nowych klipów jest tylko 22 z 24;
+- `shifted_test` oznacza zmianę źródła względem progu, który pochodzi tylko z rodziny A. Cechy detektora (wariant "ze znakiem" i tolerancja 3,0) wybraliśmy jednak na zbiorze deweloperskim, który zawiera generatory z rodziny B (Mandelbrot, Sierpiński, "gra w życie"). Względem wyboru cechy `shifted_test` nie jest więc całkiem nowym źródłem.
 
 **Zajętość** (odpowiednik liczby bitów na piksel, bpp): 0,1 / 0,4 / 0,8 bitu na blok dla QIM-DC i 0,1 / 0,4 / 0,8 bitu na próbkę dla LSB. Dodatkowo zajętość 1,0 bitu na blok, bo tak osadza eksperyment główny.
 
-**Próg (`calibrate_threshold`).** Wyznaczamy go **wyłącznie na coverach ze zbioru `calibration`**: to najniższy próg, przy którym fałszywych alarmów jest najwyżej 10% (docelowy FPR). Potem próg jest zamrożony i bez zmian użyty na `same_test` i `shifted_test`. Próg liczymy osobno dla każdego kanału, bo cover też przechodzi przez kanał.
+**Próg (`calibrate_threshold`).** Wyznaczamy go wyłącznie na coverach ze zbioru `calibration`: to najniższy próg, przy którym fałszywych alarmów jest najwyżej 10% (docelowy FPR). Potem próg jest zamrożony i bez zmian użyty na `same_test` i `shifted_test`. Próg liczymy osobno dla każdego kanału, bo cover też przechodzi przez kanał.
 
 **Metryki:** TP, TN, FP, FN, TPR, FPR, precision i accuracy przy zamrożonym progu oraz AUC, które nie zależy od progu.
 
 ![rozkłady score](figures/detektor_rozklady.png)
 
-**Tabela 6.** Zbiór `same_test` (ta sama rodzina co kalibracja), 175 klatek cover i 175 klatek stego w każdym wierszu. "-" oznacza, że precision nie da się policzyć (brak decyzji „stego”).
+**Tabela 6.** Zbiór `same_test` (ta sama rodzina co kalibracja), 175 klatek cover i 175 klatek stego w każdym wierszu. "-" oznacza, że precision nie da się policzyć (brak decyzji "stego").
 
 | detektor i zajętość | kanał | TP | TN | FP | FN | TPR | FPR | precision | AUC |
 |---|---|---|---|---|---|---|---|---|---|
@@ -566,32 +566,32 @@ cover i 250 stego w każdym wierszu.
 
 ![krzywe ROC](figures/roc.png)
 
-**Interpretacja wyników detektora (dla wideo):**
+Interpretacja wyników detektora (dla wideo):
 
-1. **Próg ustalony na kalibracji daje FPR nie większy niż 0,10.** Dla QIM-DC próg wynosi od 0,066 do 0,076 w zależności od kanału. Na kalibracji alarm wywołało 17 ze 175 klatek cover, czyli FPR = 0,097, nie więcej niż docelowe 0,10. Dla pary DCT próg wynosi od 0,028 do 0,032, a dla LSB od 0,908 (bez zmian) do 0,965 (po H.264). FPR na kalibracji mieści się w przedziale 0,091-0,097.
-2. **TPR na `same_test` rośnie z zajętością.** Bez kompresji dla QIM-DC wynosi 0,42 / 1,00 / 1,00, a dla LSB 0,00 / 0,26 / 0,71 przy zajętości 0,1 / 0,4 / 0,8. Większa wiadomość zostawia silniejszy ślad.
-3. **FPR na `same_test` różni się od FPR na kalibracji.** Dla QIM-DC wynosi 0,01 (1 klatka ze 175) zamiast 0,097, dla pary 0,11, a dla LSB 0,00. Próg gwarantuje FPR tylko na zbiorze kalibracyjnym.
-4. **Na `shifted_test` niezmieniony próg przestaje gwarantować FPR**, i to w obu kierunkach:
-   - **para DCT: fałszywe alarmy rosną** z ok. 0,10 do 0,35 (87 z 250 klatek cover). Klipy z rodziny B mają inne statystyki współczynników, a detektor reaguje na właściwości źródła, a nie tylko na osadzanie (rozjazd źródeł),
-   - **LSB: fałszywe alarmy spadają do 0**, a TPR przy zajętości 0,4 rośnie z 0,26 do 0,36. Próg z innej rodziny też jest więc "nie na miejscu", tylko w drugą stronę,
-   - **QIM-DC: próg przenosi się dobrze** (FPR 0,10, czyli 25 z 250), bo faza DC typowego nośnika jest losowa niezależnie od treści. Po CRF 33 TPR spada jednak z 0,74 na `same_test` do 0,22, a AUC z 0,96 do 0,59: zmiana źródła i silna kompresja razem psują detektor.
-5. **Wysoki TPR nie wystarcza, aby uznać detektor za dobry.** Para DCT na `shifted_test` ma TPR 1,00, ale co trzeci cover jest fałszywym alarmem (precision 0,74). Gdyby stego występowało rzadko, większość alarmów byłaby fałszywa. Także wysokie AUC nie oznacza dobrej decyzji przy zamrożonym progu: para po CRF 23 na `shifted_test` ma AUC 0,95, ale FPR 0,36.
-6. **Eksperyment ma ograniczony zasięg.** Dane są syntetyczne (24 klipy, CIF, 25 klatek), klatki nie są niezależnymi próbami, a detektory są proste i ukierunkowane (znają metodę i jej parametry). Nie wiemy, jak zadziałałyby detektory uniwersalne (rich models, sieci neuronowe), prawdziwe nagrania ani inne kodeki. Brak wykrycia nie dowodzi bezpieczeństwa.
+1. Próg ustalony na kalibracji daje FPR nie większy niż 0,10. Dla QIM-DC próg wynosi od 0,066 do 0,076 w zależności od kanału. Na kalibracji alarm wywołało 17 ze 175 klatek cover (FPR = 0,097), nie więcej niż docelowe 0,10. Dla pary DCT próg wynosi od 0,028 do 0,032, a dla LSB od 0,908 (bez zmian) do 0,965 (po H.264). FPR na kalibracji mieści się w przedziale 0,091-0,097.
+2. TPR na `same_test` rośnie z zajętością. Bez kompresji dla QIM-DC wynosi 0,42 / 1,00 / 1,00, a dla LSB 0,00 / 0,26 / 0,71 przy zajętości 0,1 / 0,4 / 0,8. Większa wiadomość zostawia silniejszy ślad.
+3. FPR na `same_test` różni się od FPR na kalibracji. Dla QIM-DC wynosi 0,01 (1 klatka ze 175) zamiast 0,097, dla pary 0,11, a dla LSB 0,00. Próg gwarantuje FPR tylko na zbiorze kalibracyjnym.
+4. Na `shifted_test` niezmieniony próg przestaje gwarantować FPR, i to w obu kierunkach:
+   - para DCT: fałszywe alarmy rosną z ok. 0,10 do 0,35 (87 z 250 klatek cover). Klipy z rodziny B mają inne statystyki współczynników, a detektor reaguje także na właściwości źródła, nie tylko na osadzanie (rozjazd źródeł),
+   - LSB: fałszywe alarmy spadają do 0, a TPR przy zajętości 0,4 rośnie z 0,26 do 0,36. Próg z innej rodziny też jest więc "nie na miejscu", tylko w drugą stronę,
+   - QIM-DC: próg przenosi się dobrze (FPR 0,10: 25 z 250), bo faza DC typowego nośnika jest losowa niezależnie od treści. Po CRF 33 TPR spada jednak z 0,74 na `same_test` do 0,22, a AUC z 0,96 do 0,59: zmiana źródła i silna kompresja razem psują detektor.
+5. Wysoki TPR nie wystarcza, aby uznać detektor za dobry. Para DCT na `shifted_test` ma TPR 1,00, ale co trzeci cover jest fałszywym alarmem (precision 0,74). Gdyby stego występowało rzadko, większość alarmów byłaby fałszywa. Także wysokie AUC nie oznacza dobrej decyzji przy zamrożonym progu: para po CRF 23 na `shifted_test` ma AUC 0,95, ale FPR 0,36.
+6. Eksperyment ma ograniczony zasięg. Dane są syntetyczne (24 klipy, CIF, 25 klatek), klatki nie są niezależnymi próbami, a detektory są proste i ukierunkowane (znają metodę i jej parametry). Nie wiemy, jak zadziałałyby detektory uniwersalne (rich models, sieci neuronowe), prawdziwe nagrania ani inne kodeki. Brak wykrycia nie dowodzi bezpieczeństwa.
 
-**Wpływ kompresji H.264 na wykrywalność:**
-- **Ślad QIM-DC przeżywa kompresję razem z danymi.** Przy zajętości 1,0 TPR wynosi 1,00 po CRF 18 i 23, 0,86 po CRF 28 i 0,74 po CRF 33 (AUC co najmniej 0,93) przy FPR równym 0. Skoro kopie bitów przeżywają (p = 0,23 przy CRF 33 to wciąż daleko od 0,5), to DC bloków nadal skupiają się przy punktach siatki, a właśnie to mierzy detektor.
-- **Metoda pary DCT traci ślad szybciej** (CRF 28: TPR 0,25, AUC 0,83; CRF 33: AUC 0,55), ale razem ze śladem traci dane: przy CRF 33 jej BER wynosi 0,48.
-- **Odporność i wykrywalność idą w parze.** W naszym eksperymencie nie ma ustawienia z pełną zajętością, w którym wiadomość jest czytelna, a prosty detektor nie działa. To samo, co pozwala bitom przetrwać kanał (silne, regularne przesunięcie DC), zostawia ślad, który też przetrwa.
-- **Redundancja zwiększa ślad.** Wypełniamy kopiami wszystkie bloki (zajętość 1,0). Przy zajętości 0,1 po CRF 23 detektor QIM-DC prawie nie działa (TPR 0,02, AUC 0,64), ale wtedy na kopie zostaje 10 razy mniej bloków. Krótka wiadomość może więc wybierać między odpornością (dużo kopii) a trudniejszym wykryciem (mało zmienionych bloków).
-- **LSB po H.264 przestaje być wykrywalne** (AUC 0,52-0,63), ale tylko dlatego, że kompresja niszczy również samą wiadomość (BER ok. 0,5, sekcja 6.1).
+Wpływ kompresji H.264 na wykrywalność:
+- Ślad QIM-DC przeżywa kompresję razem z danymi. Przy zajętości 1,0 TPR wynosi 1,00 po CRF 18 i 23, 0,86 po CRF 28 i 0,74 po CRF 33 (AUC co najmniej 0,93) przy FPR równym 0. Skoro kopie bitów przeżywają (p = 0,23 przy CRF 33 to wciąż daleko od 0,5), to DC bloków nadal skupiają się przy punktach siatki, a właśnie to mierzy detektor.
+- Metoda pary DCT traci ślad szybciej (CRF 28: TPR 0,25, AUC 0,83; CRF 33: AUC 0,55), ale razem ze śladem traci dane: przy CRF 33 jej BER wynosi 0,48.
+- Odporność i wykrywalność idą w parze. W naszym eksperymencie nie ma ustawienia z pełną zajętością, w którym wiadomość jest czytelna, a prosty detektor nie działa. To samo, co pozwala bitom przetrwać kanał (silne, regularne przesunięcie DC), zostawia ślad, który też przetrwa.
+- Redundancja zwiększa ślad. Wypełniamy kopiami wszystkie bloki (zajętość 1,0). Przy zajętości 0,1 po CRF 23 detektor QIM-DC prawie nie działa (TPR 0,02, AUC 0,64), ale wtedy na kopie zostaje 10 razy mniej bloków. Krótka wiadomość może więc wybierać między odpornością (dużo kopii) a trudniejszym wykryciem (mało zmienionych bloków).
+- LSB po H.264 przestaje być wykrywalne (AUC 0,52-0,63), ale tylko dlatego, że kompresja niszczy również samą wiadomość (BER ok. 0,5, sekcja 6.1).
 
 ### 6.11 Walidacja na prawdziwych nagraniach
 
 Wszystkie dotychczasowe wyniki pochodzą z klipów syntetycznych. Żeby sprawdzić, czy wnioski się przenoszą, powtórzyliśmy cały eksperyment (te same metody, zamrożone parametry, R, ziarna i kanały) na 4 standardowych sekwencjach testowych z kamery z kolekcji Xiph [19], po 50 klatek CIF:
-- **akiyo** - prezenterka w studiu, kamera nieruchoma, mało ruchu,
-- **foreman** - kamera z ręki, twarz i ruch,
-- **mobile** - bardzo dużo drobnych szczegółów, powolny ruch kamery,
-- **bus** - szybki ruch i przesuwanie kamery.
+- akiyo - prezenterka w studiu, kamera nieruchoma, mało ruchu,
+- foreman - kamera z ręki, twarz i ruch,
+- mobile - bardzo dużo drobnych szczegółów, powolny ruch kamery,
+- bus - szybki ruch i przesuwanie kamery.
 
 ![walidacja](figures/walidacja.png)
 
@@ -610,24 +610,24 @@ Wszystkie dotychczasowe wyniki pochodzą z klipów syntetycznych. Żeby sprawdzi
 | | 15 | nagrania | 0 | 0,0006 | 0,103 | 0,437 |
 | | 15 | syntetyczne | 0 | 0,00002 | 0,0089 | 0,456 |
 
-**Co się potwierdza:**
-- **Redundancja obniża BER także na nagraniach.** Dla QIM-DC przy CRF 23 BER spada z 0,038 (R = 1) do 0,0008 (R = 5) i do 0 (R = 15); przy CRF 28 z 0,152 do 0,0018 (R = 15). PSNR (37,3 dB) i SSIM nie zależą od R.
-- **Model dwumianowy nadal trafnie opisuje wynik:** przy CRF 28 pomiar i model dają 0,065 / 0,065 (R = 3), 0,0082 / 0,0083 (R = 9) i 0,0018 / 0,0016 (R = 15); przy CRF 33: 0,252 / 0,252 i 0,085 / 0,085. Kopie mylą się niezależnie również na nagraniach.
-- **QIM-DC ma niższy BER od pary DCT na każdym nagraniu i w każdym kanale**, przy podobnym PSNR (37,3 wobec 36,8 dB); przewaga utrzymuje się także przy równej blokowości.
-- **Para DCT przy CRF 33 jest prawie losowa** (0,478 przy R = 1, 0,437 przy R = 15), tak jak na klipach syntetycznych. LSB po H.264 ma BER ok. 0,5.
+Co się potwierdza:
+- Redundancja obniża BER także na nagraniach. Dla QIM-DC przy CRF 23 BER spada z 0,038 (R = 1) do 0,0008 (R = 5) i do 0 (R = 15); przy CRF 28 z 0,152 do 0,0018 (R = 15). PSNR (37,3 dB) i SSIM nie zależą od R.
+- Model dwumianowy nadal trafnie opisuje wynik: przy CRF 28 pomiar i model dają 0,065 / 0,065 (R = 3), 0,0082 / 0,0083 (R = 9) i 0,0018 / 0,0016 (R = 15); przy CRF 33: 0,252 / 0,252 i 0,085 / 0,085. Kopie mylą się niezależnie również na nagraniach.
+- QIM-DC ma niższy BER od pary DCT na każdym nagraniu i w każdym kanale, przy podobnym PSNR (37,3 wobec 36,8 dB); przewaga utrzymuje się także przy równej blokowości.
+- Para DCT przy CRF 33 jest prawie losowa (0,478 przy R = 1, 0,437 przy R = 15), tak jak na klipach syntetycznych. LSB po H.264 ma BER ok. 0,5.
 
-**Co się zmienia:** nagrania z kamery są trudniejsze. Surowy BER pojedynczej kopii QIM-DC jest 3,3 razy większy niż na klipach syntetycznych przy CRF 23, 2,0 razy przy CRF 28 i 1,4 razy przy CRF 33. W praktyce potrzeba mniej więcej o jeden krok większego R: pojemność użyteczna (BER do 0,001) wynosi R = 3 przy CRF 18 i R = 5 przy CRF 23 (zamiast R = 1 i R = 3), a przy CRF 28 nie wystarcza nawet R = 15 (BER 0,0018). Najtrudniejsze w tym przypadku jest nagranie "mobile" z dużą ilością drobnych szczegółów (R = 15: BER 0,0064 przy CRF 28 i 0,146 przy CRF 33). Przyrost rozmiaru pliku przy CRF 23 wynosi od 18% (mobile) do 165% (akiyo, nieruchome tło, które bez wiadomości koder kompresuje bardzo dobrze).
+Co się zmienia: nagrania z kamery są trudniejsze. Surowy BER pojedynczej kopii QIM-DC jest 3,3 razy większy niż na klipach syntetycznych przy CRF 23, 2,0 razy przy CRF 28 i 1,4 razy przy CRF 33. W praktyce potrzeba mniej więcej o jeden krok większego R: pojemność użyteczna (BER do 0,001) wynosi R = 3 przy CRF 18 i R = 5 przy CRF 23 (zamiast R = 1 i R = 3), a przy CRF 28 nie wystarcza nawet R = 15 (BER 0,0018). Najtrudniejsze w tym przypadku jest nagranie "mobile" z dużą ilością drobnych szczegółów (R = 15: BER 0,0064 przy CRF 28 i 0,146 przy CRF 33). Przyrost rozmiaru pliku przy CRF 23 wynosi od 18% (mobile) do 165% (akiyo, nieruchome tło, które bez wiadomości koder kompresuje bardzo dobrze).
 
-**Nowy przypadek, w którym metoda zawodzi: obcinanie wartości pikseli.** Na nagraniu "bus" QIM-DC ma BER 0,0011 już w kanale bez zmian, czyli bez żadnej kompresji. Na klipach syntetycznych ten BER wynosił zawsze 0. Przyczyna: w blokach z pikselami bliskimi 0 lub 255 przesunięcie średniej jasności wychodzi poza zakres, piksele są obcinane do 0 lub 255, więc DC nie trafia w punkt siatki. Wszystkie 100 błędnych bitów z jednego przebiegu (ziarno 2026) leży w blokach, w których po osadzeniu wystąpiło obcięcie (takie bloki to ok. 4% wszystkich bloków tego nagrania). Głosowanie naprawia ten błąd już przy R = 3 (BER 0). Para DCT ma ten sam problem w mniejszej skali (0,00008 na "bus", 0,00005 na "mobile").
+Nowy przypadek, w którym metoda zawodzi: obcinanie wartości pikseli. Na nagraniu "bus" QIM-DC ma BER 0,0011 już w kanale bez zmian, bez żadnej kompresji. Na klipach syntetycznych ten BER wynosił zawsze 0. Przyczyna: w blokach z pikselami bliskimi 0 lub 255 przesunięcie średniej jasności wychodzi poza zakres, piksele są obcinane do 0 lub 255, więc DC nie trafia w punkt siatki. Wszystkie 100 błędnych bitów z jednego przebiegu (ziarno 2026) leży w blokach, w których po osadzeniu wystąpiło obcięcie (takie bloki to ok. 4% wszystkich bloków tego nagrania). Głosowanie naprawia ten błąd już przy R = 3 (BER 0). Para DCT ma ten sam problem w mniejszej skali (0,00008 na "bus", 0,00005 na "mobile").
 
-**Wniosek z walidacji:** jakościowe wnioski z klipów syntetycznych przenoszą się na nagrania z kamery (redundancja działa, model dwumianowy jest trafny, QIM-DC jest lepsza od pary DCT, przy CRF 33 granica pozostaje), ale liczby nie: na prawdziwych nagraniach BER jest od 1,4 do 3,3 razy większy i trzeba więcej kopii. Cztery krótkie sekwencje CIF to nadal mała próba.
+Wniosek z walidacji: jakościowe wnioski z klipów syntetycznych przenoszą się na nagrania z kamery (redundancja działa, model dwumianowy jest trafny, QIM-DC jest lepsza od pary DCT, przy CRF 33 granica pozostaje), ale liczby nie: na prawdziwych nagraniach BER jest od 1,4 do 3,3 razy większy i trzeba więcej kopii. Cztery krótkie sekwencje CIF to nadal mała próba.
 
 ### 6.12 Widoczność a odporność: porównanie przy tej samej blokowości
 
-Wideo porównawcze pokazało, że QIM-DC przy delta = 96 na gładkich obszarach jest **bardziej widoczna** niż para DCT: zmiana średniej jasności całych bloków tworzy widoczną siatkę bloków 8x8. Tego nie oddaje SSIM, który dla QIM-DC jest wyższy (0,95 wobec 0,90): SSIM silnie karze drobny wzór dodawany przez parę DCT, a słabo reaguje na przesunięcie jasności całych bloków. 
-Dlatego mierzymy też **blokowość**: o ile średni skok jasności na granicach bloków 8x8 jest większy niż wewnątrz bloków, jako przyrost względem nośnika (`stegvid.metrics.blockiness`; w poziomach jasności 0-255). Liczymy ją tuż po osadzeniu i po kompresji CRF 23.
+Wideo porównawcze pokazało, że QIM-DC przy delta = 96 na gładkich obszarach jest bardziej widoczna niż para DCT: zmiana średniej jasności całych bloków tworzy widoczną siatkę bloków 8x8. Tego nie oddaje SSIM, który dla QIM-DC jest wyższy (0,95 wobec 0,90): SSIM silnie karze drobny wzór dodawany przez parę DCT, a słabo reaguje na przesunięcie jasności całych bloków. 
+Dlatego mierzymy też blokowość: o ile średni skok jasności na granicach bloków 8x8 jest większy niż wewnątrz bloków, jako przyrost względem nośnika (`stegvid.metrics.blockiness`; w poziomach jasności 0-255). Liczymy ją tuż po osadzeniu i po kompresji CRF 23.
 
-Żeby porównać metody przy tej samej widoczności, na zbiorze deweloperskim wybraliśmy deltę QIM-DC o blokowości najbliższej parze DCT przy alfa = 30: **delta = 64** (1,76 wobec 1,78). Na tym punkcie pracy powtórzyliśmy pomiary dla R = 1, 3, 5, 9, 15 na klipach syntetycznych i na nagraniach.
+Żeby porównać metody przy tej samej widoczności, na zbiorze deweloperskim wybraliśmy deltę QIM-DC o blokowości najbliższej parze DCT przy alfa = 30: delta = 64 (1,76 wobec 1,78). Na tym punkcie pracy powtórzyliśmy pomiary dla R = 1, 3, 5, 9, 15 na klipach syntetycznych i na nagraniach.
 
 ![widoczność](figures/widocznosc.png)
 
@@ -641,18 +641,18 @@ Dlatego mierzymy też **blokowość**: o ile średni skok jasności na granicach
 | nagrania: QIM-DC, delta = 64 | 0,99 | 0,10 | 40,7 | 0,112 | 0,263 | 0,029 | 0,291 |
 | nagrania: para DCT, alfa = 30 | 1,43 | 0,32 | 36,8 | 0,127 | 0,336 | 0,103 | 0,437 |
 
-**Wnioski:**
-- **Przy równym PSNR QIM-DC jest odporniejsza, ale bardziej widoczna.** Delta = 96 ma o ok. 60% większą blokowość niż para DCT (3,30 wobec 2,02 przed kanałem).
-- **Przy równej blokowości przewaga QIM-DC przy umiarkowanej kompresji znika.** Na lewym wykresie obie metody leżą prawie na tej samej krzywej BER (blokowość) po CRF 23: delta = 64 daje BER 0,044, a para DCT 0,053. Wynik "QIM-DC ma niższy BER przy tym samym PSNR" z sekcji 6.2 wynikał więc w dużej części z tego, że PSNR słabo karze blokowość.
-- **Przewaga QIM-DC zostaje przy silnej kompresji i na nagraniach.** Przy CRF 33 i R = 15 delta = 64 ma BER 0,093, a para DCT 0,456; para jest tam prawie losowa w każdym punkcie pracy. Na nagraniach z kamery delta = 64 jest wręcz mniej widoczna niż para (0,99 wobec 1,43) i ma niższy BER w każdym kanale (przy CRF 28 i R = 15: 0,029 wobec 0,103).
-- **Mniej widoczne osadzanie kosztuje pojemność.** Przy delta = 64 trzeba więcej kopii: dla BER do 0,001 przy CRF 23 R = 9 zamiast R = 3 (klipy syntetyczne). Redundancja pozwala więc wymienić widoczność na pojemność, bez utraty odporności.
-- **Ograniczenie:** blokowość to prosta miara jednego rodzaju zniekształcenia.
+Wnioski:
+- Przy równym PSNR QIM-DC jest odporniejsza, ale bardziej widoczna. Delta = 96 ma o ok. 60% większą blokowość niż para DCT (3,30 wobec 2,02 przed kanałem).
+- Przy równej blokowości przewaga QIM-DC przy umiarkowanej kompresji znika. Na lewym wykresie obie metody leżą prawie na tej samej krzywej BER (blokowość) po CRF 23: delta = 64 daje BER 0,044, a para DCT 0,053. Wynik "QIM-DC ma niższy BER przy tym samym PSNR" z sekcji 6.2 wynikał więc w dużej części z tego, że PSNR słabo karze blokowość.
+- Przewaga QIM-DC zostaje przy silnej kompresji i na nagraniach. Przy CRF 33 i R = 15 delta = 64 ma BER 0,093, a para DCT 0,456; para jest tam prawie losowa w każdym punkcie pracy. Na nagraniach z kamery delta = 64 jest wręcz mniej widoczna niż para (0,99 wobec 1,43) i ma niższy BER w każdym kanale (przy CRF 28 i R = 15: 0,029 wobec 0,103).
+- Mniej widoczne osadzanie kosztuje pojemność. Przy delta = 64 trzeba więcej kopii: dla BER do 0,001 przy CRF 23 R = 9 zamiast R = 3 (klipy syntetyczne). Redundancja pozwala więc wymienić widoczność na pojemność, bez utraty odporności.
+- Ograniczenie: blokowość to prosta miara jednego rodzaju zniekształcenia.
 
 ### 6.13 Eksperymenty dodatkowe: najmniejsza delta i DC-QIM
 
 Po sekcji 6.12 zostały dwa pytania:
 - jak małej delty można użyć, jeśli słabszą odporność nadrobimy kopiami;
-- czy pomaga DC-QIM, czyli QIM z kompensacją zniekształceń [1].
+- czy pomaga DC-QIM (QIM z kompensacją zniekształceń [1]).
 
 Oba eksperymenty są rozpoznawcze i stoją obok głównej modyfikacji: nie zmieniają metody bazowej ani jej parametrów, a badane wartości to przegląd, nie wybór na zbiorze deweloperskim. Dane są te same: 4 klipy syntetyczne i 4 nagrania z kamery, po 3 ziarna. Ponieważ "najmniejszą deltę" i "najlepsze a" odczytujemy z tych samych danych, na których je raportujemy, obie wartości są lekko optymistyczne: na nowych klipach granica może wypaść o stopień wyżej, a zysk z DC-QIM być mniejszy.
 
@@ -665,9 +665,9 @@ Oba eksperymenty są rozpoznawcze i stoją obok głównej modyfikacji: nie zmien
 | klipy syntetyczne | 32 (0) | 48 (0,0002) | 96 (0,0001) | brak (delta = 128: 0,0039) |
 | nagrania z kamery | 48 (0) | 64 (0,0005) | 128 (0,0001) | brak (delta = 128: 0,017) |
 
-- **Model dwumianowy znów jest trafny.** Na przykład dla delta = 64 przy CRF 28 na klipach syntetycznych przewiduje dla R = 15 BER 0,0046, a zmierzyliśmy 0,0048. Prognoza dla delta = 128 przy CRF 33 też się potwierdziła: zmierzyliśmy 0,014 dla R = 9 (model: 0,013) i 0,0039 dla R = 15 (model: 0,0035).
-- **Przy CRF 23 punkt równej widoczności (delta = 64) wystarcza także na nagraniach**, jeśli użyjemy R = 15. Na klipach syntetycznych wystarcza nawet delta = 48. Nagrania potrzebują o jeden stopień większej delty niż klipy syntetyczne (w kanałach CRF 18-28).
-- **Przy CRF 33 nie wystarcza żadna delta do 128 przy R do 15.** Na klipach syntetycznych kryterium spełnia dopiero delta = 128 z R = 25 (BER 0,0005); na nagraniach nawet to nie wystarcza (0,0041).
+- Model dwumianowy znów jest trafny. Na przykład dla delta = 64 przy CRF 28 na klipach syntetycznych przewiduje dla R = 15 BER 0,0046, a zmierzyliśmy 0,0048. Prognoza dla delta = 128 przy CRF 33 też się potwierdziła: zmierzyliśmy 0,014 dla R = 9 (model: 0,013) i 0,0039 dla R = 15 (model: 0,0035).
+- Przy CRF 23 punkt równej widoczności (delta = 64) wystarcza także na nagraniach, jeśli użyjemy R = 15. Na klipach syntetycznych wystarcza nawet delta = 48. Nagrania potrzebują o jeden stopień większej delty niż klipy syntetyczne (w kanałach CRF 18-28).
+- Przy CRF 33 nie wystarcza żadna delta do 128 przy R do 15. Na klipach syntetycznych kryterium spełnia dopiero delta = 128 z R = 25 (BER 0,0005); na nagraniach nawet to nie wystarcza (0,0041).
 
 **DC-QIM.** Krok siatki zwiększamy do delta / a i przesuwamy współczynnik tylko o ułamek a drogi do punktu siatki: `c' = c + a * (q(c) - c)`; a = 1 to podstawowa QIM-DC. Przy kroku delta / a średnie zniekształcenie jest w przybliżeniu takie samo jak w podstawowej QIM z krokiem delta, więc porównujemy przy tym samym PSNR. Sprawdziliśmy a od 1,0 do 0,5 co 0,1, przy zniekształceniu jak dla delta = 96 i delta = 64.
 
@@ -684,49 +684,49 @@ Oba eksperymenty są rozpoznawcze i stoją obok głównej modyfikacji: nie zmien
 | 0,6 | 160 | 37,3 | 3,20 | 0,056 | 0,147 | 0,103 |
 | 0,5 | 192 | 37,2 | 3,16 | 0,170 | 0,243 | 0,142 |
 
-- **Wynik jest negatywny.** W kanałach CRF 18-28 każde a < 1 podnosi BER. Przy a = 0,5 BER po CRF 23 rośnie z 0,012 do 0,170, a nawet bez kompresji pojawiają się błędy (0,013). Współczynnik nie trafia dokładnie w punkt siatki, więc samo osadzanie dodaje szum (tzw. szum własny), który przy umiarkowanej kompresji przeważa nad zyskiem z większego odstępu siatek.
-- **Blokowość prawie się nie zmienia** (3,30 przy a = 1, 3,16 przy a = 0,5), bo z założenia porównujemy przy tym samym zniekształceniu. DC-QIM nie jest więc sposobem na mniej widoczną
+- Wynik jest negatywny. W kanałach CRF 18-28 każde a < 1 podnosi BER. Przy a = 0,5 BER po CRF 23 rośnie z 0,012 do 0,170, a nawet bez kompresji pojawiają się błędy (0,013). Współczynnik nie trafia dokładnie w punkt siatki, więc samo osadzanie dodaje szum (tzw. szum własny), który przy umiarkowanej kompresji przeważa nad zyskiem z większego odstępu siatek.
+- Blokowość prawie się nie zmienia (3,30 przy a = 1, 3,16 przy a = 0,5), bo z założenia porównujemy przy tym samym zniekształceniu. DC-QIM nie jest więc sposobem na mniej widoczną
   QIM-DC; mniejszą widoczność daje mniejsza delta.
-- **Niewielki zysk tylko przy najsilniejszym szumie:** na nagraniach przy CRF 33 i R = 15 BER spada z 0,085 do 0,078 (a = 0,8), a przy zniekształceniu jak dla delta = 64 z 0,291 do 0,254 (a = 0,7). To zgodne z teorią [1]: dla szumu gaussowskiego optymalne a wynosi ok. DNR / (DNR + 1), gdzie DNR to stosunek zniekształcenia osadzania do mocy szumu kanału, więc przy słabym szumie jest bliskie 1. Zysk jest za mały, żeby zmienić wnioski; metoda bazowa zostaje przy a = 1.
+- Niewielki zysk tylko przy najsilniejszym szumie: na nagraniach przy CRF 33 i R = 15 BER spada z 0,085 do 0,078 (a = 0,8), a przy zniekształceniu jak dla delta = 64 z 0,291 do 0,254 (a = 0,7). To zgodne z teorią [1]: dla szumu gaussowskiego optymalne a wynosi ok. DNR / (DNR + 1), gdzie DNR to stosunek zniekształcenia osadzania do mocy szumu kanału, więc przy słabym szumie jest bliskie 1. Zysk jest za mały, żeby zmienić wnioski; metoda bazowa zostaje przy a = 1.
 
 ## 7. Wnioski (w naszym eksperymencie)
 
 1. **Odpowiedź na pytanie badawcze: tak, w zakresie CRF 18-28.** Redundancja czasowa z głosowaniem większościowym wyraźnie obniża BER po H.264, bez zmiany PSNR i SSIM: przy CRF 23 z 0,012 do 0,0007 dla R = 3 i do 0 od R = 9, przy CRF 28 z 0,075 do 0,0001 dla R = 15 (z 71 166 błędnych bitów na 950 400 do 7 na 63 360). W demonstracji wiadomość w ramce STG1 z HMAC przeżywa CRF 28 bez błędu i z poprawnym HMAC, choć pojedyncze kopie bitów są odczytywane błędnie w ok. 14% przypadków.
-2. **Kosztem jest pojemność** - dokładnie R razy mniej bitów na klatkę. W punkcie pracy R = 3 daje niższy BER niż zwiększenie delta z 96 do 128, które kosztuje 2,4 dB PSNR.
-3. **QIM-DC a para DCT to kompromis między odpornością a widocznością**. Przy tym samym PSNR QIM-DC ma niższy BER, ale tworzy widoczną siatkę bloków na gładkich obszarach. SSIM tego nie pokazał. Przy tej samej blokowości (delta = 64) obie metody są podobnie odporne na CRF 23, a QIM-DC wygrywa przy CRF 28-33 i na nagraniach z kamery. Mniejszą widoczność można kupić pojemnością: delta = 64 z większym R.
-4. **Efekt jest przewidywalny** z modelu dwumianowego, bo losowe rozmieszczenie kopii daje praktycznie niezależne błędy. Pozwala to dobrać R do kanału przed wysłaniem wiadomości.
-5. **Granica:** redundancja pomaga tylko wtedy, gdy pojedyncza kopia jest wyraźnie lepsza niż zgadywanie. Przy CRF 33 metoda pary DCT (p ok. 0,48) nie zyskuje prawie nic, a QIM-DC (p ok. 0,23) zyskuje, ale za mało: R = 15 zostawia BER 0,020, a na klipie "tekstura" 0,065. Potrzebne byłoby większe delta lub lepszy kod.
-6. **Kod powtórzeniowy jest prosty, ale mało wydajny:** tam, gdzie korekcja jest potrzebna, wykorzystuje 11-37% teoretycznej pojemności kanału.
-7. **Warstwa kryptograficzna spełnia swoje zadanie:** w 240 próbach HMAC odrzucił wszystkie 67 uszkodzonych ramek i nie przyjął ani jednej ramki ze złym kluczem. Bez redundancji ramka jest jednak krucha: jeden błędny bit wystarcza, by ją odrzucić (już przy CRF 18 połowa ramek z R = 1).
-8. **Odporność i wykrywalność idą w parze.** Bez kompresji prosty detektor wykrywa obie metody DCT przy pełnym wypełnieniu (AUC 1,0). Ślad QIM-DC przeżywa kompresję razem z danymi (CRF 28: TPR 0,86 przy FPR 0), a metoda pary DCT traci ślad i dane jednocześnie. Redundancja, która wypełnia wszystkie bloki, zwiększa ślad. Próg ustalony na jednym źródle klipów nie musi pasować do innego (`shifted_test`: dla pary DCT FPR rośnie z ok. 0,10 do 0,35, dla LSB spada do 0).
-9. **Wnioski przenoszą się na prawdziwe nagrania, liczby nie**: na 4 nagraniach z kamery redundancja, model dwumianowy i przewaga QIM-DC nad parą DCT się potwierdzają, ale surowy BER jest od 1,4 do 3,3 razy większy, więc potrzeba więcej kopii (przy CRF 23 R = 5 zamiast R = 3). Na nagraniach pojawia się też nowy błąd: obcinanie jasnych i ciemnych bloków, które głosowanie naprawia już przy R = 3.
-10. **Eksperymenty dodatkowe**: przy CRF 23 wystarcza delta = 48 na klipach syntetycznych i 64 na nagraniach (z R = 15), przy CRF 33 nie wystarcza żadna delta do 128, a DC-QIM w naszym kanale nie pomaga - daje niewielki zysk tylko przy najsilniejszej kompresji.
+2. Kosztem jest pojemność - dokładnie R razy mniej bitów na klatkę. W punkcie pracy R = 3 daje niższy BER niż zwiększenie delta z 96 do 128, które kosztuje 2,4 dB PSNR.
+3. QIM-DC a para DCT to kompromis między odpornością a widocznością. Przy tym samym PSNR QIM-DC ma niższy BER, ale tworzy widoczną siatkę bloków na gładkich obszarach. SSIM tego nie pokazał. Przy tej samej blokowości (delta = 64) obie metody są podobnie odporne na CRF 23, a QIM-DC wygrywa przy CRF 28-33 i na nagraniach z kamery. Mniejszą widoczność można kupić pojemnością: delta = 64 z większym R.
+4. Efekt jest przewidywalny z modelu dwumianowego, bo losowe rozmieszczenie kopii daje praktycznie niezależne błędy. Pozwala to dobrać R do kanału przed wysłaniem wiadomości.
+5. Granica: redundancja pomaga tylko wtedy, gdy pojedyncza kopia jest wyraźnie lepsza niż zgadywanie. Przy CRF 33 metoda pary DCT (p ok. 0,48) nie zyskuje prawie nic, a QIM-DC (p ok. 0,23) zyskuje, ale za mało: R = 15 zostawia BER 0,020, a na klipie "tekstura" 0,065. Potrzebne byłoby większe delta lub lepszy kod.
+6. Kod powtórzeniowy jest prosty, ale mało wydajny: tam, gdzie korekcja jest potrzebna, wykorzystuje 11-37% teoretycznej pojemności kanału.
+7. Warstwa kryptograficzna spełnia swoje zadanie: w 240 próbach HMAC odrzucił wszystkie 67 uszkodzonych ramek i nie przyjął ani jednej ramki ze złym kluczem. Bez redundancji ramka jest jednak krucha: jeden błędny bit wystarcza, by ją odrzucić (już przy CRF 18 połowa ramek z R = 1).
+8. Odporność i wykrywalność idą w parze. Bez kompresji prosty detektor wykrywa obie metody DCT przy pełnym wypełnieniu (AUC 1,0). Ślad QIM-DC przeżywa kompresję razem z danymi (CRF 28: TPR 0,86 przy FPR 0), a metoda pary DCT traci ślad i dane jednocześnie. Redundancja, która wypełnia wszystkie bloki, zwiększa ślad. Próg ustalony na jednym źródle klipów nie musi pasować do innego (`shifted_test`: dla pary DCT FPR rośnie z ok. 0,10 do 0,35, dla LSB spada do 0).
+9. Wnioski przenoszą się na prawdziwe nagrania, liczby nie: na 4 nagraniach z kamery redundancja, model dwumianowy i przewaga QIM-DC nad parą DCT się potwierdzają, ale surowy BER jest od 1,4 do 3,3 razy większy, więc potrzeba więcej kopii (przy CRF 23 R = 5 zamiast R = 3). Na nagraniach pojawia się też nowy błąd: obcinanie jasnych i ciemnych bloków, które głosowanie naprawia już przy R = 3.
+10. Eksperymenty dodatkowe: przy CRF 23 wystarcza delta = 48 na klipach syntetycznych i 64 na nagraniach (z R = 15), przy CRF 33 nie wystarcza żadna delta do 128, a DC-QIM w naszym kanale nie pomaga - daje niewielki zysk tylko przy najsilniejszej kompresji.
 
 ## 8. Ograniczenia - czego projekt nie pozwala stwierdzić
 
-- **Główne ryzyko i ograniczenie modyfikacji:** redundancja działa tylko wtedy, gdy pojedyncza kopia jest wyraźnie lepsza niż zgadywanie. Nazwaliśmy to ryzyko po pierwszym pomiarze, a pełny eksperyment je potwierdził.
-- **Rzetelność statystyczna**: 4 klipy ewaluacji, bez przedziałów ufności i testów istotności; równa jakość obu metod ustalona na zbiorze deweloperskim, a na klipach ewaluacji różnica PSNR wynosi 1,6 dB; w eksperymencie z ramką długość wiadomości i R zmieniają się razem.
-- **Dane:** eksperyment główny to 4 klipy syntetyczne CIF po 2 s; walidacja to tylko 4 krótkie nagrania CIF. Nie badaliśmy materiału HD, dłuższych sekwencji ani nagrań z telefonów. Walidacja pokazała, że liczby BER z klipów syntetycznych są zaniżone od 1,4 do 3,3 razy.
-- **Jeden koder i jedna konfiguracja:** x264 z presetem *medium*, domyślny GOP, tryb CRF. Nie badaliśmy stałej przepływności (CBR), innych presetów, kodeków H.265 i AV1 ani wielokrotnego przekodowania, typowego dla serwisów internetowych. Wynik "przetrwał CRF 28" dotyczy konkretnego kodera, danych i parametrów, a nie metody w ogóle.
-- **Brak innych rodzajów przekształceń.** Badaliśmy tylko przekształcenie sygnałowe (ponowną kwantyzację). Nie badaliśmy:
+- Główne ryzyko i ograniczenie modyfikacji: redundancja działa tylko wtedy, gdy pojedyncza kopia jest wyraźnie lepsza niż zgadywanie. Nazwaliśmy to ryzyko po pierwszym pomiarze, a pełny eksperyment je potwierdził.
+- Rzetelność statystyczna: 4 klipy ewaluacji, bez przedziałów ufności i testów istotności; równa jakość obu metod ustalona na zbiorze deweloperskim, a na klipach ewaluacji różnica PSNR wynosi 1,6 dB; w eksperymencie z ramką długość wiadomości i R zmieniają się razem.
+- Dane: eksperyment główny to 4 klipy syntetyczne CIF po 2 s; walidacja to tylko 4 krótkie nagrania CIF. Nie badaliśmy materiału HD, dłuższych sekwencji ani nagrań z telefonów. Walidacja pokazała, że liczby BER z klipów syntetycznych są zaniżone od 1,4 do 3,3 razy.
+- Jeden koder i jedna konfiguracja: x264 z presetem *medium*, domyślny GOP, tryb CRF. Nie badaliśmy stałej przepływności (CBR), innych presetów, kodeków H.265 i AV1 ani wielokrotnego przekodowania, typowego dla serwisów internetowych. Wynik "przetrwał CRF 28" dotyczy konkretnego kodera, danych i parametrów; nie można go przenosić na metodę w ogóle.
+- Brak innych rodzajów przekształceń. Badaliśmy tylko przekształcenie sygnałowe (ponowną kwantyzację). Nie badaliśmy:
   - skalowania i kadrowania;
   - zmiany jasności, na którą DC jest szczególnie wrażliwy;
   - zmiany liczby klatek na sekundę (usunięcie i dodanie klatek sprawdziliśmy - następny punkt).
   Wyniki dla pozostałych przekształceń byłyby jednak raczej zbliżone.
-- **Synchronizacja: metoda nie jest odporna na usunięcie ani dodanie klatek.** Pozycje bloków to permutacja z ziarna całej puli bloków nagrania, a wielkość tej puli zależy od liczby klatek. Po usunięciu lub dodaniu choćby jednej klatki, nawet ostatniej, odbiorca wylicza zupełnie inną permutację i odczyt kończy się komunikatem "zły nagłówek". Program nie przyjmuje wtedy błędnej treści, ale wiadomość jest tracona. Odporność wymagałaby np. osobnej permutacji dla każdej klatki i powtarzania nagłówka w wielu klatkach. Jest to materiał do przyszłych badań.
-- **BER = 0 nie dowodzi odporności na wszystkie przekształcenia, a PSNR nie oznacza bezpieczeństwa ani niewykrywalności**.
-- **Widoczność oceniamy miarami obiektywnymi** (PSNR, SSIM, blokowość). PSNR i SSIM okazały się mylące dla blokowości.
-- **Wykrywalność:** przy pełnym wypełnieniu osadzanie QIM-DC jest wykrywalne nawet po CRF 33 prostym, ukierunkowanym detektorem. Projekt nie spełnia więc wymagania niewykrywalności wobec obserwatora, który zna metodę; nie badaliśmy też detektorów uniwersalnych (rich models, uczenie maszynowe). Wzrost rozmiaru pliku o dziesiątki lub setki procent to dodatkowy, łatwy ślad, którego detektor nie wykorzystywał.
-- **Dane detektora:** 24 syntetyczne klipy po 25 klatek (7 klipów w kalibracji), w tym 2 będące początkami klipów eksperymentu głównego. Zbiór deweloperski zawiera generatory z rodziny B, więc `shifted_test` sprawdza zmianę źródła dla progu, ale nie dla wyboru cechy. Klatki tego samego klipu są do siebie podobne, więc 175 klatek nie jest 175 niezależnymi próbami. Liczby TPR i FPR mają przez to większą niepewność, niż sugeruje liczba klatek.
-- **Brak szyfrowania:** ramka HMAC uwierzytelnia, ale nie szyfruje treści. Ziarno pozycji nie jest kluczem kryptograficznym.
-- **Kod powtórzeniowy** to najprostszy kod korekcyjny; nie porównaliśmy go z kodami o lepszej sprawności.
-- **DC-QIM sprawdziliśmy tylko rozpoznawczo**: przegląd a przy stałym zniekształceniu, bez doboru na zbiorze deweloperskim i bez łączenia z innymi zmianami. Wynik negatywny dotyczy tego kanału i tej konfiguracji, a nie DC-QIM w ogóle.
-- **Najmniejszą deltę** wyznaczyliśmy przeglądem pięciu wartości (32, 48, 64, 96, 128), więc rzeczywista granica może leżeć między sąsiednimi wartościami. Delt większych niż 128 nie badaliśmy.
+- Synchronizacja: metoda nie jest odporna na usunięcie ani dodanie klatek. Pozycje bloków to permutacja z ziarna całej puli bloków nagrania, a wielkość tej puli zależy od liczby klatek. Po usunięciu lub dodaniu choćby jednej klatki, nawet ostatniej, odbiorca wylicza zupełnie inną permutację i odczyt kończy się komunikatem "zły nagłówek". Program nie przyjmuje wtedy błędnej treści, ale wiadomość jest tracona. Odporność wymagałaby np. osobnej permutacji dla każdej klatki i powtarzania nagłówka w wielu klatkach. Jest to materiał do przyszłych badań.
+- BER = 0 nie dowodzi odporności na wszystkie przekształcenia, a PSNR nie oznacza bezpieczeństwa ani niewykrywalności.
+- Widoczność oceniamy miarami obiektywnymi (PSNR, SSIM, blokowość). PSNR i SSIM okazały się mylące dla blokowości.
+- Wykrywalność: przy pełnym wypełnieniu osadzanie QIM-DC jest wykrywalne nawet po CRF 33 prostym, ukierunkowanym detektorem. Projekt nie spełnia więc wymagania niewykrywalności wobec obserwatora, który zna metodę; nie badaliśmy też detektorów uniwersalnych (rich models, uczenie maszynowe). Wzrost rozmiaru pliku o dziesiątki lub setki procent to dodatkowy, łatwy ślad, którego detektor nie wykorzystywał.
+- Dane detektora: 24 syntetyczne klipy po 25 klatek (7 klipów w kalibracji), w tym 2 będące początkami klipów eksperymentu głównego. Zbiór deweloperski zawiera generatory z rodziny B, więc `shifted_test` sprawdza zmianę źródła dla progu, ale nie dla wyboru cechy. Klatki tego samego klipu są do siebie podobne, więc 175 klatek nie jest 175 niezależnymi próbami. Liczby TPR i FPR mają przez to większą niepewność, niż sugeruje liczba klatek.
+- Brak szyfrowania: ramka HMAC uwierzytelnia, ale nie szyfruje treści. Ziarno pozycji nie jest kluczem kryptograficznym.
+- Kod powtórzeniowy to najprostszy kod korekcyjny; nie porównaliśmy go z kodami o lepszej sprawności.
+- DC-QIM sprawdziliśmy tylko rozpoznawczo: przegląd a przy stałym zniekształceniu, bez doboru na zbiorze deweloperskim i bez łączenia z innymi zmianami. Wynik negatywny dotyczy tego kanału i tej konfiguracji i nie przesądza o DC-QIM w ogóle.
+- Najmniejszą deltę wyznaczyliśmy przeglądem pięciu wartości (32, 48, 64, 96, 128), więc rzeczywista granica może leżeć między sąsiednimi wartościami. Delt większych niż 128 nie badaliśmy.
 
 ### 8.1 Możliwe kierunki rozwoju
 
-- **Szyfrowanie treści.** Ramka STG1 tylko uwierzytelnia wiadomość (HMAC-SHA256), więc ktoś, kto zna pozycje bloków, odczyta ją wprost. Naturalnym następnym krokiem jest zastąpienie HMAC szyfrowaniem uwierzytelnionym (AEAD, np. ChaCha20-Poly1305 z RFC 8439). Ramka miałaby wtedy postać: znacznik i długość, jednorazowy numer (nonce, 12 B), szyfrogram, tag (16 B). Narzut wyniósłby 28 B zamiast obecnych 32 B tagu HMAC, więc pojemność by nie spadła. Klucz szyfrowania i ziarno pozycji warto wtedy wyprowadzać z jednego hasła funkcją wyprowadzania klucza (np. scrypt, a z niego HKDF), bo dziś ziarno to zwykła liczba (2026), a nie klucz kryptograficzny. Szyfrowanie nie zmieniłoby wyników eksperymentu: w pomiarach i tak osadzamy bity losowe, a o odporności decyduje kanał, nie treść. Zmieniłoby za to sytuację, w której ktoś pozna metodę i ziarno.
-- **Zapisanie liczby powtórzeń R w nagłówku.** Dziś R nie jest przesyłane. Odbiorca wylicza je z długości ramki podanej w nagłówku i wielkości nośnika (tryb automatyczny: największe nieparzyste R, przy którym ramka się mieści), a jeśli nadawca wybrał R ręcznie (`--repeat`), odbiorca musi znać tę samą wartość z innego źródła - inaczej treść zostanie odczytana z błędnych pozycji i HMAC ją odrzuci. Wystarczyłby jeden dodatkowy bajt w nagłówku, który ma już silną ochronę (51 kopii); koszt to 8 x 51 = 408 bloków, ok. 0,5% nośnika 50 klatek CIF. **Co istotne - nadawca mógłby wtedy dobierać R do spodziewanego kanału (np. z modelu dwumianowego) zamiast zawsze wypełniać cały nośnik.** Mniejsze wypełnienie to mniej zmienionych bloków, czyli słabszy ślad dla detektora (TPR rośnie z zajętością) i mniejszy przyrost rozmiaru pliku. Dodanie tego parametru do nagłówka nie zmieniłoby jednak znacznie rezultatów eksperymentów (bo pomiary nie polegają na zawartości nagłówka).
+- Szyfrowanie treści. Ramka STG1 tylko uwierzytelnia wiadomość (HMAC-SHA256), więc ktoś, kto zna pozycje bloków, odczyta ją wprost. Naturalnym następnym krokiem jest zastąpienie HMAC szyfrowaniem uwierzytelnionym (AEAD, np. ChaCha20-Poly1305 z RFC 8439). Ramka miałaby wtedy postać: znacznik i długość, jednorazowy numer (nonce, 12 B), szyfrogram, tag (16 B). Narzut wyniósłby 28 B zamiast obecnych 32 B tagu HMAC, więc pojemność by nie spadła. Klucz szyfrowania i ziarno pozycji warto wtedy wyprowadzać z jednego hasła funkcją wyprowadzania klucza (np. scrypt, a z niego HKDF), bo obecnie ziarno to zwykła liczba (2026) bez właściwości klucza kryptograficznego. Szyfrowanie nie zmieniłoby wyników eksperymentu: w pomiarach i tak osadzamy bity losowe, a o odporności decyduje kanał, nie treść. Zmieniłoby za to sytuację, w której ktoś pozna metodę i ziarno.
+- Zapisanie liczby powtórzeń R w nagłówku. Obecnie R nie jest przesyłane. W trybie automatycznym odbiorca wylicza je z długości ramki podanej w nagłówku i wielkości nośnika (największe nieparzyste R, przy którym ramka się mieści). Jeśli nadawca wybrał R ręcznie (`--repeat`), odbiorca musi znać tę samą wartość z innego źródła; inaczej źle pogrupuje kopie bitów i HMAC odrzuci ramkę. Wystarczyłby jeden dodatkowy bajt w nagłówku, który i tak jest silnie chroniony (51 kopii): koszt to 8 x 51 = 408 bloków, ok. 0,5% nośnika 50 klatek CIF. Jeden bajt mieści R do 255, więc dla bardzo krótkich wiadomości trzeba by R ograniczyć albo użyć dwóch bajtów (ok. 1% nośnika). Główna korzyść: nadawca mógłby dobierać R do spodziewanego kanału (np. z modelu dwumianowego) zamiast wypełniać cały nośnik, a odbiorca nie musiałby tej wartości znać. Mniejsze wypełnienie oznacza mniej zmienionych bloków, a więc słabszy ślad dla detektora (TPR rośnie z zajętością) i mniejszy przyrost rozmiaru pliku. Wyników eksperymentów ta zmiana praktycznie by nie zmieniła: pomiary BER nie korzystają z nagłówka, a w teście ramki R pozostałoby takie samo dla wszystkich długości wiadomości.
 
 ## 9. Oprogramowanie
 

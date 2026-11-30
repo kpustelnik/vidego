@@ -8,9 +8,9 @@ Zespół: Kamil Pustelnik, Adam Pliszka.
 | element | w projekcie |
 |---|---|
 | problem | czy redundancja czasowa obniża BER ukrytych danych po kompresji H.264 |
-| metoda bazowa | **QIM na współczynniku DC** bloków 8x8 składowej jasności Y (1 bit na blok, krok siatki delta = 96, wybrany na osobnym zbiorze deweloperskim) |
+| metoda bazowa | QIM na współczynniku DC bloków 8x8 składowej jasności Y (1 bit na blok, krok siatki delta = 96, wybrany na osobnym zbiorze deweloperskim) |
 | modyfikacja | każdy bit zapisany R razy (R = 1, 3, 5, 9, 15) w losowych blokach całego nagrania (kopie rozrzucone po klatkach), odczyt przez głosowanie większościowe |
-| porównanie | ta sama modyfikacja zastosowana do **metody pary DCT** (bit zapisany w relacji współczynników U[2,3] i U[3,2], margines alfa = 30) oraz **LSB** (podmiana najmłodszego bitu próbek) |
+| porównanie | ta sama modyfikacja zastosowana do metody pary DCT (bit zapisany w relacji współczynników U[2,3] i U[3,2], margines alfa = 30) oraz **LSB** (podmiana najmłodszego bitu próbek) |
 | wykrywalność | prosty detektor: próg ustalony na osobnym zbiorze kalibracyjnym (`calibration`), potem sprawdzony na klipach z tego samego źródła (`same_test`) i z innego źródła (`shifted_test`) |
 | kanał | H.264 (koder libx264, preset medium) z CRF 18, 23, 28, 33 oraz kanał bez zmian (bezstratny FFV1) |
 | metryki | BER, MSE, PSNR, SSIM, blokowość (widoczność siatki bloków), pojemność (bity na klatkę), przyrost rozmiaru pliku, skuteczność odczytu ramki z HMAC, TP/TN/FP/FN, TPR, FPR, precision, AUC |
@@ -75,11 +75,11 @@ python -m stegvid embed   -i data/chmury.mkv -m "tajne" -o stego.mkv     # zapis
 | `-o/--output` | - (w `demo`: `<wejście>_stego_crf<CRF>.mp4`) | plik `.mp4` oznacza zapis w H.264; plik `.mkv` bez `--crf` oznacza zapis bezstratny (FFV1) |
 | `--crf` | 23 | jakość H.264: większa wartość oznacza silniejszą kompresję |
 | `--method` | `qim` | `qim` to QIM-DC (metoda bazowa), `para` to metoda pary DCT |
-| `-d/--delta` | 96 | odstęp siatki QIM, czyli siła osadzania (dla `--method qim`) |
+| `-d/--delta` | 96 | odstęp siatki QIM, wyznacza siłę osadzania (dla `--method qim`) |
 | `-a/--alpha` | 30 | margines alfa pary współczynników (dla `--method para`) |
 | `-s/--seed` | 2026 | ziarno, z którego wyznaczana jest kolejność bloków; służy powtarzalności, nie jest kluczem kryptograficznym |
 | `-k/--key` | klucz demonstracyjny | klucz HMAC-SHA256 ramki |
-| `-r/--repeat` | 0 (automatycznie) | R, czyli liczba kopii każdego bitu (liczba nieparzysta); 0 oznacza największe R, przy którym ramka mieści się w nośniku |
+| `-r/--repeat` | 0 (automatycznie) | R - liczba kopii każdego bitu (liczba nieparzysta); 0 oznacza największe R, przy którym ramka mieści się w nośniku |
 
 Polecenie `extract` musi dostać te same wartości `--method`, `--delta` lub `--alpha`, `--seed`, `--key` i `--repeat` co `embed`. Nagłówek ramki (znacznik i długość, 64 bity) jest zawsze zapisywany z 51 kopiami, żeby odczyt długości był pewny.
 
@@ -131,7 +131,7 @@ Krok 6 sprawdza, czy wyniki z klipów syntetycznych przenoszą się na prawdziwe
 
 Dwa eksperymenty dodatkowe korzystają z klipów syntetycznych i nagrań z kroku 6, ale nie zmieniają metody ani jej parametrów:
 - `minimalna_delta.py` szuka najmniejszej delta QIM-DC, przy której BER wiadomości po kompresji nie przekracza 0,001 dla R do 15 (przegląd delta = 32-128, R = 9, 15, 25; porównanie z modelem dwumianowym);
-- `dcqim.py` sprawdza DC-QIM, czyli QIM z kompensacją zniekształceń (a = 1,0-0,5 przy stałym zniekształceniu). Wynik jest negatywny: w kanałach CRF 18-28 kompensacja podnosi BER.
+- `dcqim.py` sprawdza DC-QIM, QIM z kompensacją zniekształceń (a = 1,0-0,5 przy stałym zniekształceniu). Wynik jest negatywny: w kanałach CRF 18-28 kompensacja podnosi BER.
 
 ## Testy i kontrola poprawności
 
