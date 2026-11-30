@@ -123,12 +123,14 @@ def text(slide, x, y, w, h, s, size: float = 16, color=INK, bold=False, align=PP
     for i, line in enumerate(s if isinstance(s, list) else [s]):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.alignment = align
-        run = p.add_run()
-        run.text = line
-        run.font.size = Pt(size)
-        run.font.color.rgb = color
-        run.font.bold = bold
-        run.font.name = font
+        head, sep, rest = line.partition("|")  # "początek|reszta": początek pogrubiony, jak w bullets()
+        for txt, b in ((head, bold or bool(sep)), (" " + rest.lstrip(), bold)) if sep else ((line, bold),):
+            run = p.add_run()
+            run.text = txt
+            run.font.size = Pt(size)
+            run.font.color.rgb = color
+            run.font.bold = b
+            run.font.name = font
         p.space_after = Pt(6)
     return tb
 
@@ -147,7 +149,7 @@ def bullets(slide, x, y, w, h, items, size: float = 16):
         r1.font.bold = bool(rest)
         if rest:
             r2 = p.add_run()
-            r2.text = " " + rest
+            r2.text = " " + rest.lstrip()
             r2.font.size = Pt(size)
             r2.font.color.rgb = INK2
         p.space_after = Pt(9)
@@ -205,10 +207,11 @@ def grid(slide, header_row, rows, x, y, widths, highlight=None, size: float = 14
         for j, v in enumerate(row):
             c = t.cell(i, j)
             c.text = v
-            r = c.text_frame.paragraphs[0].runs[0]
-            r.font.size = Pt(size)
-            r.font.bold = i == 0 or j == 0 or i == highlight
-            r.font.color.rgb = WHITE if i == 0 else INK
+            for par in c.text_frame.paragraphs:  # komórka z "\n" ma kilka akapitów
+                for r in par.runs:
+                    r.font.size = Pt(size)
+                    r.font.bold = i == 0 or j == 0 or i == highlight
+                    r.font.color.rgb = WHITE if i == 0 else INK
             c.fill.solid()
             c.fill.fore_color.rgb = BLUE if i == 0 else (BLUE_L if i == highlight else (GRAY_L if i % 2 else WHITE))
 
@@ -362,7 +365,7 @@ def main():
             arrow(s, x - gap + 0.08 * CM, y0 + 1.4 * CM, x - 0.08 * CM, y0 + 1.4 * CM)
     bullets(s, 0.9 * CM, 8.4 * CM, 16 * CM, 9 * CM, [
         "DC|to współczynnik DCT opisujący średnią jasność bloku 8x8.",
-        "QIM:|DC przesuwamy do najbliższego punktu jednej z dwóch siatek o kroku delta. Wybór siatki koduje wartość bitu. "
+        "QIM:|DC przesuwamy do najbliższego punktu jednej z dwóch siatek o kroku delta. Wybór siatki koduje wartość bitu.",
         f"Bit przetrwa,|jeśli kompresja przesunie DC o mniej niż delta/4 (dla delta = {DELTA}: o mniej niż {DELTA // 4}).",
         "Głosowanie:|odczytujemy R kopii i wybieramy wartość, która występuje częściej.",
         f"Porównanie:|ta sama modyfikacja zastosowana do metody pary DCT (bit w relacji U[2,3] i U[3,2], alfa = {ALPHA}).",
