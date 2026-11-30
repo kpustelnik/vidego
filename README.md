@@ -72,7 +72,7 @@ python -m stegvid embed   -i data/chmury.mkv -m "tajne" -o stego.mkv     # zapis
 |---|---|---|
 | `-i/--input` | - | wideo wejściowe (dowolny format obsługiwany przez ffmpeg; wymiary muszą być parzyste) |
 | `-m/--message` | - | tekst do ukrycia (UTF-8) |
-| `-o/--output` | - | plik `.mp4` oznacza zapis w H.264; plik `.mkv` bez `--crf` oznacza zapis bezstratny (FFV1) |
+| `-o/--output` | - (w `demo`: `<wejście>_stego_crf<CRF>.mp4`) | plik `.mp4` oznacza zapis w H.264; plik `.mkv` bez `--crf` oznacza zapis bezstratny (FFV1) |
 | `--crf` | 23 | jakość H.264: większa wartość oznacza silniejszą kompresję |
 | `--method` | `qim` | `qim` to QIM-DC (metoda bazowa), `para` to metoda pary DCT |
 | `-d/--delta` | 96 | odstęp siatki QIM, czyli siła osadzania (dla `--method qim`) |
@@ -120,9 +120,10 @@ Ten pomiar ujawnił główne ryzyko projektu: przy CRF 33 pojedyncza kopia bitu 
 | `--seeds` | 3 | liczba powtórzeń: ziarna 2026, 2027, 2028 (pozycje bloków i losowa wiadomość) |
 | `--frames` | 50 | długość generowanych klipów w klatkach |
 | `--clips` | gladki grafika tekstura chmury | nazwy klipów syntetycznych albo ścieżki do własnych plików wideo |
-| `--workers` | 4 | liczba równoległych procesów |
-| `--quick` | - | szybki test instalacji (1 klip, 1 ziarno) |
-| `--out` | results/results.csv | plik wynikowy |
+| `--data` | data | katalog z klipami (brakujące klipy syntetyczne są generowane) |
+| `--workers` | 4 (najwyżej liczba rdzeni) | liczba równoległych procesów |
+| `--quick` | - | szybki test instalacji: 1 klip, 1 ziarno, R = 1 i 5, kanały bez zmian i CRF 23 |
+| `--out` | results/results.csv | plik wynikowy (z `--quick`: results/results_quick.csv) |
 
 Krok 4 sprawdza warstwę kryptograficzną: czy wiadomość w ramce z HMAC przeżywa kanał i czy HMAC odrzuca każdą uszkodzoną lub podrobioną ramkę. Krok 5 bada wykrywalność: próg detektora dobierany tylko na zbiorze `calibration`, zamrożony i sprawdzany na `same_test` oraz `shifted_test` (zmiana źródła klipów).
 
